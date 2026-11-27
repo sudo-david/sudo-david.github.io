@@ -4,38 +4,38 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>David Duque Vélez (@sudo-david) — Software, Hardware, Backend & Frontend</title>
-  <meta name="description" content="Portafolio interactivo 3D de David Duque Vélez (@sudo-david). Desarrollador de Software, Hardware (HP, Lenovo, Dell), Backend (Python, Flask, SQL) y Frontend (Next.js, JS)." />
+  <meta name="description" content="Portafolio interactivo 3D de David Duque Vélez (@sudo-david). Desarrollador de Software, Hardware (HP, Lenovo, Dell), Backend (Python, Flask, Spring Boot, SQL) y Frontend (Next.js, Tailwind CSS)." />
   <meta name="author" content="David Duque Vélez" />
   <meta name="theme-color" content="#07143a" />
 
   <!-- Open Graph / LinkedIn / WhatsApp -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="David Duque Vélez — Desarrollador de Software, Hardware, Backend y Frontend" />
-  <meta property="og:description" content="Explora mis proyectos (NEXUS Social), experiencia en mantenimiento de hardware (CPUs, Portátiles y Mini PCs HP, Lenovo, Dell) y stack de desarrollo (Python, Next.js, MySQL e IA)." />
+  <meta property="og:description" content="Explora mis proyectos (NEXUS Social), experiencia en mantenimiento de hardware (CPUs, Portátiles y Mini PCs HP, Lenovo, Dell) y stack de desarrollo (Python, Spring Boot, Next.js, MySQL e IA)." />
   <meta property="og:image" content="favicon.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="David Duque Vélez (@sudo-david) — Portafolio Profesional" />
-  <meta name="twitter:description" content="Desarrollador de Software, Hardware, Backend y Frontend · Python, Next.js, SQL, Hardware & IA." />
+  <meta name="twitter:description" content="Desarrollador de Software, Hardware, Backend y Frontend · Python, Spring Boot, Next.js, SQL, Hardware & IA." />
 
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="crt-enabled">
-  <!-- Lienzo 3D de fondo: Torres monolíticas + 7 Orbes de cristal -->
+  <!-- Lienzo 3D de fondo: Monolitos cenitales + Orbes de luz -->
   <canvas id="ps2-canvas"></canvas>
 
-  <!-- Overlay opcional de TV CRT / Scanlines -->
+  <!-- Overlay de TV CRT / Scanlines -->
   <div id="crt-overlay" class="crt-overlay"></div>
   <div class="vignette"></div>
 
-  <!-- Notificación flotante (Toast estilo sistema) -->
+  <!-- Notificación flotante (Sin emojis) -->
   <div id="sys-toast" class="sys-toast hidden"></div>
 
-  <!-- Visor Holográfico de Imagen (Ej: Diagrama ER de NEXUS) -->
+  <!-- Visor Holográfico de Imagen (Diagrama ER de NEXUS) -->
   <div id="img-lightbox" class="img-lightbox hidden">
     <div class="lightbox-card">
       <div class="lightbox-header">
-        <span id="lightbox-title" class="mono">DIAGRAMA ENTIDAD-RELACIÓN · NEXUS SOCIAL (MYSQL)</span>
+        <span id="lightbox-title">DIAGRAMA ENTIDAD-RELACIÓN · NEXUS SOCIAL (MYSQL)</span>
         <button id="btn-close-lightbox" class="hud-pill">✕ CERRAR</button>
       </div>
       <div class="lightbox-body">
@@ -44,62 +44,40 @@
     </div>
   </div>
 
-  <!-- Pantalla de bienvenida / Intro Mejorada -->
+  <!-- Pantalla de Carga / Intro Estilo Consola Arquitectónica -->
   <div id="boot-screen" class="boot-screen">
-    <div class="boot-card">
-      <div class="boot-top-meta">
-        <span class="boot-ver">SYS-ROM v2.4 · MEDELLÍN, CO</span>
-        <span class="boot-status-pill"><span class="online-dot"></span> READY</span>
+    <div class="boot-hud">
+      <!-- Barra superior técnica del Boot -->
+      <div class="boot-hud-top">
+        <span>SYS // PORTAFOLIO INTERACTIVO</span>
+        <span>MEDELLÍN, CO · @SUDO-DAVID</span>
       </div>
 
-      <!-- Emblema 3D animado con los 4 orbes -->
-      <div class="boot-emblem-wrap">
-        <div class="boot-orb-ring">
-          <span class="b-orb green"></span>
-          <span class="b-orb blue"></span>
-          <span class="b-orb pink"></span>
-          <span class="b-orb red"></span>
-        </div>
-        <svg class="boot-cube-svg" viewBox="0 0 64 64">
-          <polygon points="32,10 52,21 32,32 12,21" fill="#bae6fd" opacity="0.95"/>
-          <polygon points="12,21 32,32 32,54 12,43" fill="#3b82f6" opacity="0.9"/>
-          <polygon points="32,32 52,21 52,43 32,54" fill="#1e3a8a" opacity="0.95"/>
-        </svg>
+      <!-- Centro arquitectónico -->
+      <div class="boot-hud-center">
+        <div class="boot-horizon-line"></div>
+        <h1 class="boot-logo">DAVID <span class="logo-hyphen">-</span> <span>OS</span></h1>
+        <div class="boot-horizon-line"></div>
+
+        <p class="boot-author">DAVID DUQUE VÉLEZ</p>
+        <p id="boot-sub" class="boot-sub">DESARROLLADOR DE SOFTWARE · HARDWARE · BACKEND · FRONTEND</p>
+
+        <button id="btn-start-bios" class="ps2-start-btn">
+          <span class="ps-icon cross">✕</span>
+          <span id="boot-btn-text">ENTRAR AL PORTAFOLIO</span>
+        </button>
       </div>
 
-      <div id="boot-kicker" class="sony-Pre">PORTAFOLIO PROFESIONAL DE INGENIERÍA</div>
-      <h1 class="boot-logo">DAVID <span class="logo-hyphen">-</span> <span>OS</span></h1>
-      <p id="boot-sub" class="boot-sub">DAVID DUQUE VÉLEZ · DESARROLLADOR DE SOFTWARE, HARDWARE, BACKEND Y FRONTEND</p>
-
-      <!-- Chips de especialidades -->
-      <div class="boot-pillars">
-        <span class="boot-pillar">PYTHON & SPRING BOOT</span>
-        <span class="boot-pillar">NEXT.JS & TAILWIND</span>
-        <span class="boot-pillar">MYSQL</span>
-        <span class="boot-pillar">HARDWARE & IA</span>
+      <!-- Barra inferior de controles del Boot -->
+      <div class="boot-hud-bottom">
+        <span id="boot-hint">CONTROL: MOUSE O TECLADO (↑ ↓ ← → · ENTER = ✕ · ESC = ◯)</span>
       </div>
-
-      <!-- Barra de diagnóstico del sistema -->
-      <div class="boot-loader-box">
-        <div class="boot-loader-labels">
-          <span id="boot-load-text">MÓDULOS 3D & AUDIO SINTETIZADO CARGADOS</span>
-          <span class="boot-load-pct">100%</span>
-        </div>
-        <div class="boot-progress-track">
-          <div class="boot-progress-fill"></div>
-        </div>
-      </div>
-
-      <button id="btn-start-bios" class="ps2-start-btn">
-        <span class="btn-cross">✕</span> <span id="boot-btn-text">ENTRAR AL PORTAFOLIO</span>
-      </button>
-      <p id="boot-hint" class="boot-hint">Navega con el mouse o con las flechas del teclado (Enter = Entrar, Esc = Volver)</p>
     </div>
   </div>
 
   <!-- Contenedor principal del Portafolio -->
   <div id="bios-wrapper" class="bios-wrapper hidden">
-    <!-- Barra superior -->
+    <!-- Barra superior (Sin emojis) -->
     <header class="bios-topbar">
       <div class="bios-brand">
         <span class="orb-dot"></span>
@@ -112,12 +90,12 @@
           <span id="lang-opt-es" class="lang-opt active">ES</span>
           <span id="lang-opt-en" class="lang-opt">EN</span>
         </button>
-        <button id="btn-audio-toggle" class="hud-pill" title="Activar o silenciar sonidos">🔊 SONIDO: SÍ</button>
-        <button id="btn-crt-toggle" class="hud-pill" title="Activar o desactivar efecto retro">📺 RETRO: SÍ</button>
+        <button id="btn-audio-toggle" class="hud-pill" title="Activar o silenciar sonidos">SONIDO: SÍ</button>
+        <button id="btn-crt-toggle" class="hud-pill" title="Activar o desactivar efecto retro">RETRO: SÍ</button>
       </div>
     </header>
 
-    <!-- PANTALLA 1: MENÚ PRINCIPAL -->
+    <!-- PANTALLA 1: MENÚ PRINCIPAL (Con las cajas indicadoras de sección) -->
     <section id="screen-main" class="bios-screen active">
       <div class="main-layout">
         <div class="main-left-info">
@@ -138,10 +116,10 @@
               <div><span id="stat-lbl-3">PERFIL</span><strong>SW · HW · WEB · AI</strong></div>
             </div>
             <div class="holo-quick-actions">
-              <a href="CV_David_Duque_Velez.pdf" download="CV_David_Duque_Velez.pdf" id="btn-download-cv-main" class="holo-mini-btn cv-highlight-btn">📄 Descargar CV</a>
-              <a href="https://github.com/sudo-david" target="_blank" rel="noopener noreferrer" class="holo-mini-btn">↗ GitHub</a>
-              <a href="https://www.linkedin.com/in/david-duque-v%C3%A9lez-95476641a/" target="_blank" rel="noopener noreferrer" class="holo-mini-btn">↗ LinkedIn</a>
-              <button id="btn-copy-email-main" class="holo-mini-btn">📋 Correo</button>
+              <a href="CV_David_Duque_Velez.pdf" download="CV_David_Duque_Velez.pdf" id="btn-download-cv-main" class="holo-mini-btn cv-highlight-btn">Descargar CV</a>
+              <a href="https://github.com/sudo-david" target="_blank" rel="noopener noreferrer" class="holo-mini-btn">GitHub ↗</a>
+              <a href="https://www.linkedin.com/in/david-duque-v%C3%A9lez-95476641a/" target="_blank" rel="noopener noreferrer" class="holo-mini-btn">LinkedIn ↗</a>
+              <button id="btn-copy-email-main" class="holo-mini-btn">Copiar Correo</button>
             </div>
           </div>
         </div>
@@ -160,7 +138,7 @@
           <button class="ps2-menu-item" data-action="open-network" data-index="2">
             <span class="cursor-orb"></span>
             <span id="menu-title-2" class="item-label">Contacto y Enlaces</span>
-            <span id="menu-sub-2" class="item-sub">Correo directo, perfil de GitHub y canales para conversar</span>
+            <span id="menu-sub-2" class="item-sub">LinkedIn, correo personal directo, perfil de GitHub y canales para conversar</span>
           </button>
           <button class="ps2-menu-item" data-action="open-config" data-index="3">
             <span class="cursor-orb"></span>
@@ -171,11 +149,11 @@
       </div>
     </section>
 
-    <!-- PANTALLA 2: SELECCIÓN DE CATEGORÍA (Proyectos / Habilidades / Proyecto Estrella) -->
+    <!-- PANTALLA 2: SELECCIÓN DE CATEGORÍA -->
     <section id="screen-browser" class="bios-screen">
       <div class="browser-header">
         <h3 id="browser-heading">Selecciona una Sección para Explorar</h3>
-        <p id="slot-description">Haz clic en una tarjeta para ver mis proyectos o mis lenguajes y tecnologías por área</p>
+        <p id="slot-description">Portafolio de Proyectos — NEXUS Social y Portafolio Interactivo 3D</p>
       </div>
 
       <div class="media-slots-grid" id="media-slots-list">
@@ -244,10 +222,8 @@
       </div>
 
       <div class="memcard-workspace">
-        <!-- Cuadrícula de tarjetas individuales -->
         <div id="save-blocks-grid" class="save-blocks-grid"></div>
 
-        <!-- Panel lateral con toda la explicación del proyecto o lenguaje -->
         <aside class="save-inspector" id="save-inspector">
           <div>
             <div class="inspector-preview">
@@ -258,9 +234,8 @@
                 <p id="inspector-subtitle" class="inspector-sub"></p>
               </div>
             </div>
-            <!-- Barra de nivel de dominio estilo bloques de memoria -->
             <div id="inspector-level-row" class="inspector-level-row">
-              <span id="inspector-level-label" class="level-label">NIVEL DE DOMINIO</span>
+              <span id="inspector-level-label" class="level-label">NIVEL / ENFOQUE</span>
               <div class="level-bars" id="inspector-level-bars"></div>
               <span id="inspector-level-text" class="level-text">Avanzado</span>
             </div>
@@ -313,9 +288,7 @@
 
     <!-- PANTALLA 5: SOBRE MÍ / CONTACTO -->
     <section id="screen-modal-view" class="bios-screen">
-      <div class="sys-panel-card" id="sys-panel-content">
-        <!-- Rellenado dinámicamente -->
-      </div>
+      <div class="sys-panel-card" id="sys-panel-content"></div>
     </section>
 
     <!-- Barra inferior de navegación intuitiva -->

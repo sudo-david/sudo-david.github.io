@@ -5,10 +5,9 @@ let currentLang = 'es'; // 'es' | 'en'
 
 const UI_TEXT = {
   es: {
-    bootKicker: 'PORTAFOLIO PROFESIONAL DE INGENIERÍA',
-    bootSub: 'DAVID DUQUE VÉLEZ · DESARROLLADOR DE SOFTWARE, HARDWARE, BACKEND Y FRONTEND',
+    bootSub: 'DESARROLLADOR DE SOFTWARE · HARDWARE · BACKEND · FRONTEND',
     bootBtn: 'ENTRAR AL PORTAFOLIO',
-    bootHint: 'Navega con el mouse o con las flechas del teclado (Enter = Entrar, Esc = Volver)',
+    bootHint: 'CONTROL: MOUSE O TECLADO (↑ ↓ ← → · ENTER = ✕ · ESC = ◯)',
     mainMenuTitle: 'Menú Principal',
     browserTitle: 'Proyectos y Habilidades',
     projectsExplorerTitle: 'Explorador de Proyectos',
@@ -16,11 +15,10 @@ const UI_TEXT = {
     aboutTitle: 'Sobre Mí · Perfil Profesional',
     contactTitle: 'Contacto y Enlaces Profesionales',
     configTitle: 'Ajustes Visuales',
-    soundOn: '🔊 SONIDO: SÍ',
-    soundOff: '🔇 SONIDO: NO',
-    crtOn: '📺 RETRO: SÍ',
-    crtOff: '📺 RETRO: NO',
-    langPill: '🌐 ES / EN',
+    soundOn: 'SONIDO: SÍ',
+    soundOff: 'SONIDO: NO',
+    crtOn: 'RETRO: SÍ',
+    crtOff: 'RETRO: NO',
     holoTag: 'PERFIL PROFESIONAL · @sudo-david',
     holoRole: 'Desarrollador de Software, Hardware, Backend y Frontend',
     holoBio:
@@ -29,11 +27,10 @@ const UI_TEXT = {
     statLbl2: 'ESTADO',
     statVal2: 'ABIERTO A PROYECTOS',
     statLbl3: 'PERFIL',
-    bootLoadText: 'MÓDULOS 3D & AUDIO SINTETIZADO CARGADOS',
-    downloadCvBtn: '📄 Descargar CV',
-    copyEmailBtn: '📋 Correo',
-    emailCopied: '✓ Correo copiado: david11duquev@gmail.com',
-    cvDownloading: '✓ Descargando Hoja de Vida (CV_David_Duque_Velez.pdf)...',
+    downloadCvBtn: 'Descargar CV',
+    copyEmailBtn: 'Copiar Correo',
+    emailCopied: 'Correo copiado: david11duquev@gmail.com',
+    cvDownloading: 'Descargando Hoja de Vida (CV_David_Duque_Velez.pdf)...',
     menu0Title: 'Proyectos y Habilidades',
     menu0Sub: 'Explora mis aplicaciones desarrolladas, lenguajes, bases de datos y herramientas de IA',
     menu1Title: 'Sobre Mí y Hoja de Vida (CV)',
@@ -46,7 +43,7 @@ const UI_TEXT = {
     slotDescProjects: 'Portafolio de Proyectos — NEXUS Social y Portafolio Interactivo 3D',
     slotDescSkills: 'Habilidades y Tecnologías — Lenguajes, bases de datos y flujo potenciado con IA',
     slotDescDisc: 'Próximamente — Nuevos proyectos de software, hardware y web en desarrollo',
-    comingSoonToast: '⏳ Próximamente: Nuevo proyecto en fase de desarrollo',
+    comingSoonToast: 'Próximamente: Nuevo proyecto en fase de desarrollo',
     slot1Badge: 'PROYECTOS',
     slot1Title: 'Portafolio de Proyectos',
     slot1Desc: 'Aplicaciones web, arquitectura de bases de datos y sistemas',
@@ -92,10 +89,9 @@ const UI_TEXT = {
     footHome: 'Ir al Inicio',
   },
   en: {
-    bootKicker: 'PROFESSIONAL ENGINEERING PORTFOLIO',
-    bootSub: 'DAVID DUQUE VÉLEZ · SOFTWARE, HARDWARE, BACKEND & FRONTEND DEVELOPER',
+    bootSub: 'SOFTWARE · HARDWARE · BACKEND · FRONTEND DEVELOPER',
     bootBtn: 'ENTER PORTFOLIO',
-    bootHint: 'Navigate using your mouse or keyboard arrows (Enter = Select, Esc = Back)',
+    bootHint: 'CONTROL: MOUSE OR KEYBOARD (↑ ↓ ← → · ENTER = ✕ · ESC = ◯)',
     mainMenuTitle: 'Main Menu',
     browserTitle: 'Projects & Skills',
     projectsExplorerTitle: 'Project Explorer',
@@ -103,11 +99,10 @@ const UI_TEXT = {
     aboutTitle: 'About Me · Developer Profile',
     contactTitle: 'Contact & Professional Links',
     configTitle: 'Visual Settings',
-    soundOn: '🔊 AUDIO: ON',
-    soundOff: '🔇 AUDIO: OFF',
-    crtOn: '📺 RETRO: ON',
-    crtOff: '📺 RETRO: OFF',
-    langPill: '🌐 EN / ES',
+    soundOn: 'AUDIO: ON',
+    soundOff: 'AUDIO: OFF',
+    crtOn: 'RETRO: ON',
+    crtOff: 'RETRO: OFF',
     holoTag: 'DEVELOPER PROFILE · @sudo-david',
     holoRole: 'Software, Hardware, Backend & Frontend Developer',
     holoBio:
@@ -116,11 +111,10 @@ const UI_TEXT = {
     statLbl2: 'STATUS',
     statVal2: 'OPEN TO PROJECTS',
     statLbl3: 'PROFILE',
-    bootLoadText: '3D MODULES & SYNTHESIZED AUDIO READY',
-    downloadCvBtn: '📄 Download CV',
-    copyEmailBtn: '📋 Email',
-    emailCopied: '✓ Email copied: david11duquev@gmail.com',
-    cvDownloading: '✓ Downloading Resume (CV_David_Duque_Velez.pdf)...',
+    downloadCvBtn: 'Download CV',
+    copyEmailBtn: 'Copy Email',
+    emailCopied: 'Email copied: david11duquev@gmail.com',
+    cvDownloading: 'Downloading Resume (CV_David_Duque_Velez.pdf)...',
     menu0Title: 'Projects & Skills',
     menu0Sub: 'Explore my full-stack applications, programming languages, databases, and AI tools',
     menu1Title: 'About Me & Resume (CV)',
@@ -133,7 +127,7 @@ const UI_TEXT = {
     slotDescProjects: 'Project Portfolio — NEXUS Social & 3D Interactive Portfolio',
     slotDescSkills: 'Skills & Technologies — Languages, frameworks, SQL, and AI-powered workflow',
     slotDescDisc: 'Coming Soon — New software, hardware, and web projects in active development',
-    comingSoonToast: '⏳ Coming Soon: New project currently in development',
+    comingSoonToast: 'Coming Soon: New project currently in development',
     slot1Badge: 'PROJECTS',
     slot1Title: 'Project Portfolio',
     slot1Desc: 'Full-stack web apps, database architecture, and systems',
@@ -1139,33 +1133,18 @@ function renderBackground() {
     ctx.fill();
   });
 
-  // Ondas expansivas de cristal al cambiar de sección
+  // Ondas expansivas sutiles al cambiar de sección
   for (let i = crystalRipples.length - 1; i >= 0; i--) {
     const rp = crystalRipples[i];
     rp.r += 14;
     rp.alpha *= 0.955;
     ctx.beginPath();
     ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
-    ctx.strokeStyle = `hsla(${themeHue - 10}, 95%, 72%, ${rp.alpha})`;
-    ctx.lineWidth = 1.8;
+    ctx.strokeStyle = `hsla(${themeHue - 10}, 95%, 72%, ${rp.alpha * 0.6})`;
+    ctx.lineWidth = 1.2;
     ctx.stroke();
     if (rp.alpha < 0.02 || rp.r > rp.maxR) {
       crystalRipples.splice(i, 1);
-    }
-  }
-
-  // Micropartículas luminosas de la estela del cursor
-  for (let i = cursorSparks.length - 1; i >= 0; i--) {
-    const sp = cursorSparks[i];
-    sp.x += sp.vx;
-    sp.y += sp.vy;
-    sp.alpha *= 0.94;
-    ctx.beginPath();
-    ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
-    ctx.fillStyle = `hsla(${themeHue - 15}, 100%, 78%, ${sp.alpha})`;
-    ctx.fill();
-    if (sp.alpha < 0.03) {
-      cursorSparks.splice(i, 1);
     }
   }
 
@@ -1227,12 +1206,19 @@ function switchScreen(target, titleText) {
   spawnCrystalRipple(width * 0.5, height * 0.5);
 }
 
-document.getElementById('btn-start-bios').addEventListener('click', () => {
+function enterPortfolio() {
+  if (isEntered) return;
   isEntered = true;
   sfx.playBootChord();
   document.getElementById('boot-screen').classList.add('fade-out');
   document.getElementById('bios-wrapper').classList.remove('hidden');
+}
+
+document.getElementById('btn-start-bios').addEventListener('click', (e) => {
+  e.stopPropagation();
+  enterPortfolio();
 });
+document.getElementById('boot-screen').addEventListener('click', enterPortfolio);
 
 function updateClock() {
   const now = new Date();
@@ -1282,12 +1268,10 @@ function applyLanguage() {
   document.documentElement.lang = currentLang;
 
   // Boot screen
-  document.getElementById('boot-kicker').textContent = t.bootKicker;
   document.getElementById('boot-sub').textContent = t.bootSub;
   document.getElementById('boot-btn-text').textContent = t.bootBtn;
-  document.getElementById('boot-hint').textContent = t.bootHint;
-  const bootLoadEl = document.getElementById('boot-load-text');
-  if (bootLoadEl) bootLoadEl.textContent = t.bootLoadText;
+  const bootHintEl = document.getElementById('boot-hint');
+  if (bootHintEl) bootHintEl.textContent = t.bootHint;
 
   // Top bar
   document.getElementById('lang-opt-es')?.classList.toggle('active', currentLang === 'es');
@@ -1383,11 +1367,19 @@ function applyLanguage() {
 // Menú Principal
 const mainMenuItems = Array.from(document.querySelectorAll('.ps2-menu-item'));
 
+function updateMainMenuContextSub() {
+  const t = UI_TEXT[currentLang];
+  const subs = [t.menu0Sub, t.menu1Sub, t.menu2Sub, t.menu3Sub];
+  const descEl = document.getElementById('menu-active-desc');
+  if (descEl) descEl.textContent = subs[mainMenuIndex] || '';
+}
+
 function updateMainMenuSelection(idx) {
   mainMenuIndex = (idx + mainMenuItems.length) % mainMenuItems.length;
   mainMenuItems.forEach((item, i) => {
     item.classList.toggle('selected', i === mainMenuIndex);
   });
+  updateMainMenuContextSub();
   sfx.playMove();
 }
 
@@ -1626,14 +1618,14 @@ function openSystemModal(mode) {
           Desarrollador de Software, Hardware, Backend y Frontend · Medellín, Colombia
         </p>
 
-        <!-- Apartado destacado de descarga de Hoja de Vida (CV) -->
+        <!-- Apartado de descarga de Hoja de Vida (CV) -->
         <div class="cv-banner-card">
           <div class="cv-banner-info">
-            <h4>📄 Hoja de Vida Oficial (CV — David Duque Vélez)</h4>
-            <p>Formato PDF · Incluye educación, proyectos académicos, stack e idiomas</p>
+            <h4>Hoja de Vida (CV — David Duque Vélez)</h4>
+            <p>Documento PDF · Educación, proyectos académicos, stack e idiomas</p>
           </div>
           <div class="cv-banner-actions">
-            <a href="CV_David_Duque_Velez.pdf" download="CV_David_Duque_Velez.pdf" class="ps2-action-btn" id="modal-dl-cv">⬇ Descargar CV (PDF)</a>
+            <a href="CV_David_Duque_Velez.pdf" download="CV_David_Duque_Velez.pdf" class="ps2-action-btn" id="modal-dl-cv">Descargar CV (PDF)</a>
           </div>
         </div>
 
@@ -1683,11 +1675,11 @@ function openSystemModal(mode) {
         <!-- Featured Resume (CV) Download Banner -->
         <div class="cv-banner-card">
           <div class="cv-banner-info">
-            <h4>📄 Official Resume / CV (David Duque Vélez)</h4>
-            <p>PDF Format · Includes education, academic projects, tech stack & languages</p>
+            <h4>Resume / CV (David Duque Vélez)</h4>
+            <p>PDF Document · Education, academic projects, tech stack & languages</p>
           </div>
           <div class="cv-banner-actions">
-            <a href="CV_David_Duque_Velez.pdf" download="CV_David_Duque_Velez.pdf" class="ps2-action-btn" id="modal-dl-cv">⬇ Download CV (PDF)</a>
+            <a href="CV_David_Duque_Velez.pdf" download="CV_David_Duque_Velez.pdf" class="ps2-action-btn" id="modal-dl-cv">Download CV (PDF)</a>
           </div>
         </div>
 
@@ -1757,8 +1749,8 @@ function openSystemModal(mode) {
             </div>
             <div class="sys-box">
               <h4>// CORREO PERSONAL & GITHUB</h4>
-              <p style="margin-bottom: 0.45rem;">📧 david11duquev@gmail.com<br/><a href="https://github.com/sudo-david" target="_blank" rel="noopener">github.com/sudo-david ↗</a></p>
-              <button class="ps2-action-btn" id="modal-copy-email">📋 Copiar Correo</button>
+              <p style="margin-bottom: 0.45rem;">david11duquev@gmail.com<br/><a href="https://github.com/sudo-david" target="_blank" rel="noopener">github.com/sudo-david ↗</a></p>
+              <button class="ps2-action-btn" id="modal-copy-email">Copiar correo</button>
             </div>
           </div>
 
@@ -1767,11 +1759,11 @@ function openSystemModal(mode) {
             <input type="text" id="cf-name" class="ps2-input" placeholder="Tu nombre o empresa" />
             <input type="text" id="cf-email" class="ps2-input" placeholder="Tu correo o teléfono de contacto (opcional)" />
             <textarea id="cf-msg" class="ps2-textarea" placeholder="Escribe aquí tu mensaje o propuesta para David..."></textarea>
-            <span class="send-channel-label">ELIGE DÓNDE ABRIR Y ENVIAR TU MENSAJE (NUEVA PESTAÑA):</span>
+            <span class="send-channel-label">ABRIR Y ENVIAR EN NUEVA PESTAÑA:</span>
             <div class="send-channel-grid">
-              <button type="button" class="channel-btn gmail" data-channel="gmail">✉ Gmail</button>
-              <button type="button" class="channel-btn outlook" data-channel="outlook">✉ Outlook</button>
-              <button type="button" class="channel-btn whatsapp" data-channel="whatsapp">💬 WhatsApp</button>
+              <button type="button" class="channel-btn gmail" data-channel="gmail">Gmail</button>
+              <button type="button" class="channel-btn outlook" data-channel="outlook">Outlook</button>
+              <button type="button" class="channel-btn whatsapp" data-channel="whatsapp">WhatsApp</button>
             </div>
           </div>
         </div>
@@ -1791,8 +1783,8 @@ function openSystemModal(mode) {
             </div>
             <div class="sys-box">
               <h4>// PERSONAL EMAIL & GITHUB</h4>
-              <p style="margin-bottom: 0.45rem;">📧 david11duquev@gmail.com<br/><a href="https://github.com/sudo-david" target="_blank" rel="noopener">github.com/sudo-david ↗</a></p>
-              <button class="ps2-action-btn" id="modal-copy-email">📋 Copy Email</button>
+              <p style="margin-bottom: 0.45rem;">david11duquev@gmail.com<br/><a href="https://github.com/sudo-david" target="_blank" rel="noopener">github.com/sudo-david ↗</a></p>
+              <button class="ps2-action-btn" id="modal-copy-email">Copy email</button>
             </div>
           </div>
 
@@ -1801,11 +1793,11 @@ function openSystemModal(mode) {
             <input type="text" id="cf-name" class="ps2-input" placeholder="Your name or company" />
             <input type="text" id="cf-email" class="ps2-input" placeholder="Your email or phone number (optional)" />
             <textarea id="cf-msg" class="ps2-textarea" placeholder="Write your message or opportunity for David..."></textarea>
-            <span class="send-channel-label">CHOOSE PLATFORM TO SEND (OPENS IN NEW TAB):</span>
+            <span class="send-channel-label">OPEN & SEND IN NEW TAB:</span>
             <div class="send-channel-grid">
-              <button type="button" class="channel-btn gmail" data-channel="gmail">✉ Gmail</button>
-              <button type="button" class="channel-btn outlook" data-channel="outlook">✉ Outlook</button>
-              <button type="button" class="channel-btn whatsapp" data-channel="whatsapp">💬 WhatsApp</button>
+              <button type="button" class="channel-btn gmail" data-channel="gmail">Gmail</button>
+              <button type="button" class="channel-btn outlook" data-channel="outlook">Outlook</button>
+              <button type="button" class="channel-btn whatsapp" data-channel="whatsapp">WhatsApp</button>
             </div>
           </div>
         </div>
@@ -1829,8 +1821,8 @@ function openSystemModal(mode) {
           nameEl.focus();
           showToast(
             currentLang === 'es'
-              ? '⚠ Por favor escribe tu nombre o empresa'
-              : '⚠ Please enter your name or company'
+              ? 'Por favor escribe tu nombre o empresa'
+              : 'Please enter your name or company'
           );
           return;
         }
@@ -1839,8 +1831,8 @@ function openSystemModal(mode) {
           msgEl.focus();
           showToast(
             currentLang === 'es'
-              ? '⚠ Por favor escribe tu mensaje antes de enviar'
-              : '⚠ Please write your message before sending'
+              ? 'Por favor escribe tu mensaje antes de enviar'
+              : 'Please write your message before sending'
           );
           return;
         }
@@ -1864,8 +1856,8 @@ function openSystemModal(mode) {
           )}&body=${encodeURIComponent(fullBody)}`;
           showToast(
             currentLang === 'es'
-              ? '✓ Abriendo Gmail en una nueva pestaña...'
-              : '✓ Opening Gmail in a new tab...'
+              ? 'Abriendo Gmail en una nueva pestaña...'
+              : 'Opening Gmail in a new tab...'
           );
         } else if (channel === 'outlook') {
           targetUrl = `https://outlook.live.com/mail/0/deeplink/compose?to=david11duquev@gmail.com&subject=${encodeURIComponent(
@@ -1873,15 +1865,15 @@ function openSystemModal(mode) {
           )}&body=${encodeURIComponent(fullBody)}`;
           showToast(
             currentLang === 'es'
-              ? '✓ Abriendo Outlook Web en una nueva pestaña...'
-              : '✓ Opening Outlook Web in a new tab...'
+              ? 'Abriendo Outlook Web en una nueva pestaña...'
+              : 'Opening Outlook Web in a new tab...'
           );
         } else if (channel === 'whatsapp') {
           targetUrl = `https://wa.me/573012718730?text=${encodeURIComponent(fullBody)}`;
           showToast(
             currentLang === 'es'
-              ? '✓ Abriendo WhatsApp en una nueva pestaña...'
-              : '✓ Opening WhatsApp in a new tab...'
+              ? 'Abriendo WhatsApp en una nueva pestaña...'
+              : 'Opening WhatsApp in a new tab...'
           );
         }
 
