@@ -717,6 +717,27 @@ window.addEventListener('mousemove', (e) => {
 let cameraDiveProgress = 0;
 let isEntered = false;
 
+// Posiciones de Cámara 3D Dinámica según la pantalla activa
+const CAMERA_PRESETS = {
+  boot:             { fov: 485, panX: 0,    panY: 0,    roll: -0.08, vpShiftX: 0,   vpShiftY: 0,   orbSpread: 1.05 },
+  main:             { fov: 565, panX: 0,    panY: 0,    roll: 0.0,   vpShiftX: 0,   vpShiftY: 0,   orbSpread: 1.0  },
+  browser:          { fov: 520, panX: -55,  panY: -35,  roll: 0.22,  vpShiftX: -35, vpShiftY: 20,  orbSpread: 1.15 },
+  'memcard-projects': { fov: 635, panX: -125, panY: -60,  roll: -0.32, vpShiftX: 55,  vpShiftY: -25, orbSpread: 0.88 },
+  'memcard-skills':   { fov: 620, panX: 115,  panY: 55,   roll: 0.36,  vpShiftX: -50, vpShiftY: 30,  orbSpread: 0.92 },
+  config:           { fov: 495, panX: 25,   panY: -85,  roll: 0.58,  vpShiftX: 0,   vpShiftY: -35, orbSpread: 0.78 },
+  'modal-profile':  { fov: 595, panX: -85,  panY: 70,   roll: -0.24, vpShiftX: 40,  vpShiftY: 25,  orbSpread: 0.95 },
+  'modal-network':  { fov: 585, panX: 95,   panY: -65,  roll: 0.28,  vpShiftX: -40, vpShiftY: -25, orbSpread: 0.95 },
+};
+
+const camState = { ...CAMERA_PRESETS.boot };
+let camTarget = { ...CAMERA_PRESETS.boot };
+
+function setCameraPreset(presetKey) {
+  if (CAMERA_PRESETS[presetKey]) {
+    camTarget = { ...CAMERA_PRESETS[presetKey] };
+  }
+}
+
 // Diseño de las Torres 3D vistas desde arriba (perspectiva cenital de 1 punto de fuga)
 // zTop pequeño = torre muy alta (cerca de la cámara, gris-plata iluminado)
 // zTop grande  = bloque profundo sumergido en la nebulosa azul
@@ -755,7 +776,28 @@ const towers3D = TOWER_LAYOUT.map((t, i) => ({
   ...t,
   bobPhase: i * 0.85,
   bobSpeed: 0.35 + (i % 4) * 0.12,
+  hoverEnergy: 0,
+  pulseEnergy: 0,
+  lastScreenX: 0,
+  lastScreenY: 0,
 }));
+
+// Al hacer clic sobre una torre 3D iluminada, emite un pulso de cristal y se eleva
+window.addEventListener('mousedown', (e) => {
+  let closestTower = null;
+  let minD = 95;
+  towers3D.forEach((t) => {
+    const d = Math.hypot(e.clientX - t.lastScreenX, e.clientY - t.lastScreenY);
+    if (d < minD) {
+      minD = d;
+      closestTower = t;
+    }
+  });
+  if (closestTower && closestTower.hoverEnergy > 0.15) {
+    closestTower.pulseEnergy = 1.0;
+    spawnCrystalRipple(closestTower.lastScreenX, closestTower.lastScreenY);
+  }
+});
 
 // Nubes de la nebulosa azul profundo en el centro del abismo
 const nebulaClouds = [
@@ -914,11 +956,19 @@ function renderBackground() {
   ctx.fillStyle = '#02040a';
   ctx.fillRect(0, 0, width, height);
 
-  // 2. Nebulosa azul profundo arremolinándose en el centro
+  // 2. Nebulosa azul profundo arremolinándose en el centro (reacciona a la cámara)
   nebulaClouds.forEach((n) => {
     n.phase += n.speed * orbSpeedMultiplier * 60;
-    const nx = width * n.x + Math.cos(n.phase) * 45 - mouse.smoothX * 18;
-    const ny = height * n.y + Math.sin(n.phase * 0.8) * 35 - mouse.smoothY * 18;
+    const nx =
+      width * n.x +
+      Math.cos(n.phase) * 45 -
+      mouse.smoothX * 18 +
+      camState.vpShiftX * 0.55;
+    const ny =
+      height * n.y +
+      Math.sin(n.phase * 0.8) * 35 -
+      mouse.smoothY * 18 +
+      camState.vpShiftY * 0.55;
     const nr = Math.max(width, height) * n.r;
 
     const grad = ctx.createRadialGradient(nx, ny, nr * 0.04, nx, ny, nr);
@@ -930,35 +980,78 @@ function renderBackground() {
     ctx.fillRect(0, 0, width, height);
   });
 
-  // 3. Proyección 3D Cenital (Mirando hacia el abismo desde arriba)
+  // 3. Interpolar suavemente la Cámara 3D Dinámica hacia el objetivo de la sección actual
+  const lerpFactor = 0.042;
+  camState.fov += (camTarget.fov - camState.fov) * lerpFactor;
+  camState.panX += (camTarget.panX - camState.panX) * lerpFactor;
+  camState.panY += (camTarget.panY - camState.panY) * lerpFactor;
+  camState.roll += (camTarget.roll - camState.roll) * lerpFactor;
+  camState.vpShiftX += (camTarget.vpShiftX - camState.vpShiftX) * lerpFactor;
+  camState.vpShiftY += (camTarget.vpShiftY - camState.vpShiftY) * lerpFactor;
+  camState.orbSpread += (camTarget.orbSpread - camState.orbSpread) * lerpFactor;
+
   const responsiveScale = Math.min(width / 1280, height / 768);
-  const fov = (520 + diveEase * 45) * Math.max(0.72, responsiveScale);
-  const vpX = width * 0.5 + mouse.smoothX * 38 + Math.cos(timeTick * 0.35) * 10;
-  const vpY = height * 0.5 + mouse.smoothY * 32 + Math.sin(timeTick * 0.3) * 8;
-  const camOffsetX = mouse.smoothX * 42;
-  const camOffsetY = mouse.smoothY * 34;
+  const fov = camState.fov * Math.max(0.72, responsiveScale);
+  const vpX =
+    width * 0.5 +
+    camState.vpShiftX +
+    mouse.smoothX * 38 +
+    Math.cos(timeTick * 0.35) * 10;
+  const vpY =
+    height * 0.5 +
+    camState.vpShiftY +
+    mouse.smoothY * 32 +
+    Math.sin(timeTick * 0.3) * 8;
+  const camOffsetX = camState.panX + mouse.smoothX * 42;
+  const camOffsetY = camState.panY + mouse.smoothY * 34;
+  const cosRoll = Math.cos(camState.roll);
+  const sinRoll = Math.sin(camState.roll);
 
   function projectTopDown(wx, wy, wz) {
+    const dx = wx - camOffsetX;
+    const dy = wy - camOffsetY;
+    const rx = dx * cosRoll - dy * sinRoll;
+    const ry = dx * sinRoll + dy * cosRoll;
     const s = fov / wz;
     return {
-      sx: vpX + (wx - camOffsetX) * s,
-      sy: vpY + (wy - camOffsetY) * s,
+      sx: vpX + rx * s,
+      sy: vpY + ry * s,
     };
   }
 
-  // Preparar y ordenar las torres (las más lejanas/profundas primero)
+  // Preparar, calcular hover 3D del cursor y ordenar las torres
   const sortedTowers = towers3D
     .map((t) => {
       const bob = Math.sin(timeTick * t.bobSpeed + t.bobPhase) * 9;
-      const zTop = t.zTop + bob;
+      const baseZTop = t.zTop + bob;
+
+      // Posición proyectada del centro de la cara superior para detectar hover del mouse
+      const previewCenter = projectTopDown(t.x, t.y, baseZTop);
+      t.lastScreenX = previewCenter.sx;
+      t.lastScreenY = previewCenter.sy;
+
+      const hitRadius = Math.max(t.w, t.h) * (fov / baseZTop) * 1.45;
+      const distMouse = Math.hypot(mouse.x - previewCenter.sx, mouse.y - previewCenter.sy);
+      const targetHover = distMouse < hitRadius ? Math.min(1, (1 - distMouse / hitRadius) * 1.45) : 0;
+
+      t.hoverEnergy += (targetHover - t.hoverEnergy) * 0.14;
+      if (t.pulseEnergy > 0.01) {
+        t.pulseEnergy *= 0.91;
+      } else {
+        t.pulseEnergy = 0;
+      }
+
+      const activeBoost = Math.min(1.25, t.hoverEnergy + t.pulseEnergy * 0.65);
+      // Elevar físicamente la torre hacia la cámara en 3D cuando el cursor pasa por encima
+      const zTop = Math.max(145, baseZTop - activeBoost * 44);
       const zBot = t.zBot;
       const distFromCenter = Math.hypot(t.x - camOffsetX, t.y - camOffsetY);
-      return { t, zTop, zBot, sortKey: zTop * 2.5 - distFromCenter * 0.35 };
+      return { t, zTop, zBot, activeBoost, sortKey: zTop * 2.5 - distFromCenter * 0.35 };
     })
     .sort((a, b) => b.sortKey - a.sortKey);
 
   // Dibujar cada monolito 3D
-  sortedTowers.forEach(({ t, zTop, zBot }) => {
+  sortedTowers.forEach(({ t, zTop, zBot, activeBoost }) => {
     const x0 = t.x - t.w;
     const x1 = t.x + t.w;
     const y0 = t.y - t.h;
@@ -984,39 +1077,41 @@ function renderBackground() {
         // Pared superior (visible si la torre está abajo del centro)
         visible: t.glass || y0 - camOffsetY > 0,
         pts: [top[0], top[1], bot[1], bot[0]],
-        light: 36 * t.tone,
+        light: 36 * t.tone + activeBoost * 16,
       },
       {
         // Pared inferior (visible si la torre está arriba del centro)
         visible: t.glass || y1 - camOffsetY < 0,
         pts: [top[3], top[2], bot[2], bot[3]],
-        light: 18 * t.tone,
+        light: 18 * t.tone + activeBoost * 12,
       },
       {
         // Pared izquierda (visible si la torre está a la derecha del centro)
         visible: t.glass || x0 - camOffsetX > 0,
         pts: [top[0], top[3], bot[3], bot[0]],
-        light: 32 * t.tone,
+        light: 32 * t.tone + activeBoost * 15,
       },
       {
         // Pared derecha (visible si la torre está a la izquierda del centro)
         visible: t.glass || x1 - camOffsetX < 0,
         pts: [top[1], top[2], bot[2], bot[1]],
-        light: 24 * t.tone,
+        light: 24 * t.tone + activeBoost * 14,
       },
     ];
 
     if (t.glass) {
-      // Cubo de cristal translúcido (como el bloque azul-violeta de la referencia)
+      // Cubo de cristal translúcido (se ilumina intensamente al pasar el cursor)
+      const gAlpha = 0.18 + activeBoost * 0.22;
+      const gStroke = 0.24 + activeBoost * 0.55;
       walls.forEach((w) => {
         drawQuad(
           w.pts[0],
           w.pts[1],
           w.pts[2],
           w.pts[3],
-          `hsla(${themeHue + 8}, 45%, 24%, 0.18)`,
-          `hsla(${themeHue - 5}, 60%, 65%, 0.22)`,
-          0.8
+          `hsla(${themeHue + 6}, ${45 + activeBoost * 35}%, ${24 + activeBoost * 18}%, ${gAlpha})`,
+          `hsla(${themeHue - 8}, 85%, ${65 + activeBoost * 20}%, ${gStroke})`,
+          0.8 + activeBoost * 0.7
         );
       });
       drawQuad(
@@ -1024,13 +1119,14 @@ function renderBackground() {
         top[1],
         top[2],
         top[3],
-        `hsla(${themeHue + 5}, 42%, 30%, 0.22)`,
-        `hsla(${themeHue - 10}, 70%, 72%, 0.32)`,
-        0.9
+        `hsla(${themeHue + 2}, ${45 + activeBoost * 40}%, ${30 + activeBoost * 24}%, ${gAlpha + 0.06})`,
+        `hsla(${themeHue - 12}, 95%, ${72 + activeBoost * 22}%, ${gStroke + 0.15})`,
+        0.95 + activeBoost * 0.9
       );
     } else {
-      // Monolito sólido arquitectónico (piedra/metal gris-azulado estilo PS2)
-      const sat = t.zTop > 440 ? 34 : 18; // Los bloques profundos son más azulados; los altos más gris plata
+      // Monolito sólido arquitectónico (reacciona elevándose e iluminando sus caras y aristas)
+      const baseSat = t.zTop > 440 ? 34 : 18;
+      const sat = Math.min(82, Math.round(baseSat + activeBoost * 45));
 
       walls.forEach((w) => {
         if (!w.visible) return;
@@ -1040,7 +1136,7 @@ function renderBackground() {
         const gy1 = (w.pts[2].sy + w.pts[3].sy) * 0.5;
 
         const wGrad = ctx.createLinearGradient(gx0, gy0, gx1, gy1);
-        wGrad.addColorStop(0, `hsla(${themeHue - 4}, ${sat}%, ${Math.min(58, w.light + 8)}%, 0.98)`);
+        wGrad.addColorStop(0, `hsla(${themeHue - 6}, ${sat}%, ${Math.min(72, w.light + 8)}%, 0.98)`);
         wGrad.addColorStop(0.55, `hsla(${themeHue + 2}, ${sat + 8}%, ${Math.max(8, w.light - 6)}%, 0.92)`);
         wGrad.addColorStop(1, 'rgba(3, 7, 18, 0.08)');
 
@@ -1050,17 +1146,17 @@ function renderBackground() {
           w.pts[2],
           w.pts[3],
           wGrad,
-          `hsla(${themeHue}, ${sat}%, ${Math.min(45, w.light)}%, 0.35)`,
-          0.5
+          `hsla(${themeHue - 8}, ${sat}%, ${Math.min(78, w.light + activeBoost * 25)}%, ${0.35 + activeBoost * 0.45})`,
+          0.5 + activeBoost * 0.65
         );
       });
 
-      // Cara superior sólida con gradiente sutil de iluminación
+      // Cara superior sólida con gradiente sutil de iluminación y borde reactivo al hover
       const topGrad = ctx.createLinearGradient(top[0].sx, top[0].sy, top[2].sx, top[2].sy);
-      const topL1 = Math.min(76, Math.round(66 * t.tone));
-      const topL2 = Math.min(64, Math.round(50 * t.tone));
-      topGrad.addColorStop(0, `hsla(${themeHue - 6}, ${sat}%, ${topL1}%, 0.98)`);
-      topGrad.addColorStop(1, `hsla(${themeHue}, ${sat + 5}%, ${topL2}%, 0.98)`);
+      const topL1 = Math.min(88, Math.round(66 * t.tone + activeBoost * 18));
+      const topL2 = Math.min(78, Math.round(50 * t.tone + activeBoost * 16));
+      topGrad.addColorStop(0, `hsla(${themeHue - 8}, ${sat}%, ${topL1}%, 0.98)`);
+      topGrad.addColorStop(1, `hsla(${themeHue - 2}, ${sat + 5}%, ${topL2}%, 0.98)`);
 
       drawQuad(
         top[0],
@@ -1068,8 +1164,8 @@ function renderBackground() {
         top[2],
         top[3],
         topGrad,
-        `hsla(${themeHue - 8}, 25%, ${Math.min(84, topL1 + 8)}%, 0.45)`,
-        0.7
+        `hsla(${themeHue - 12}, ${28 + activeBoost * 65}%, ${Math.min(94, topL1 + 10)}%, ${0.45 + activeBoost * 0.52})`,
+        0.75 + activeBoost * 1.15
       );
     }
   });
@@ -1080,15 +1176,17 @@ function renderBackground() {
 
   floatingOrbs.forEach((orb) => {
     const t = timeTick * (orb.speed / 0.013);
-    // Trayectoria curva orgánica tipo spline / Lissajous
+    // Trayectoria curva orgánica que acompaña el movimiento de cámara
     const ox =
-      width * (0.5 + orb.cx) +
-      Math.sin(t * orb.freqX + orb.phaseX) * (width * orb.rx) +
+      width * (0.5 + orb.cx * camState.orbSpread) +
+      camState.vpShiftX * 0.6 +
+      Math.sin(t * orb.freqX + orb.phaseX) * (width * orb.rx * camState.orbSpread) +
       Math.cos(t * 0.45 + orb.phaseY) * 42 -
       mouse.smoothX * 22;
     const oy =
-      height * (0.5 + orb.cy) +
-      Math.cos(t * orb.freqY + orb.phaseY) * (height * orb.ry) +
+      height * (0.5 + orb.cy * camState.orbSpread) +
+      camState.vpShiftY * 0.6 +
+      Math.cos(t * orb.freqY + orb.phaseY) * (height * orb.ry * camState.orbSpread) +
       Math.sin(t * 0.55 + orb.phaseX) * 32 -
       mouse.smoothY * 18;
 
@@ -1204,11 +1302,22 @@ function switchScreen(target, titleText) {
   currentScreen = target;
   if (titleText) breadcrumbTitle.textContent = titleText;
   spawnCrystalRipple(width * 0.5, height * 0.5);
+
+  // Actualizar objetivo de la Cámara 3D Dinámica según la pantalla
+  if (target === 'main') setCameraPreset('main');
+  else if (target === 'browser') setCameraPreset('browser');
+  else if (target === 'config') setCameraPreset('config');
+  else if (target === 'memcard') {
+    setCameraPreset(currentMemcardType === 'projects' ? 'memcard-projects' : 'memcard-skills');
+  } else if (target === 'modal') {
+    setCameraPreset(currentModalMode === 'profile' ? 'modal-profile' : 'modal-network');
+  }
 }
 
 function enterPortfolio() {
   if (isEntered) return;
   isEntered = true;
+  setCameraPreset('main');
   sfx.playBootChord();
   document.getElementById('boot-screen').classList.add('fade-out');
   document.getElementById('bios-wrapper').classList.remove('hidden');
