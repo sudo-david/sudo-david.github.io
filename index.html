@@ -28,6 +28,9 @@
   <div id="crt-overlay" class="crt-overlay"></div>
   <div class="vignette"></div>
 
+  <!-- Efecto visual minimalista de puntero (solo desktop con mouse) -->
+  <div id="cursor-ring" class="cursor-ring" aria-hidden="true"></div>
+
   <!-- Notificación flotante (Sin emojis) -->
   <div id="sys-toast" class="sys-toast hidden"></div>
 
@@ -130,17 +133,22 @@
             <span id="menu-title-0" class="item-label">Proyectos y Habilidades</span>
             <span id="menu-sub-0" class="item-sub">Explora mis aplicaciones desarrolladas, lenguajes, bases de datos y herramientas de IA</span>
           </button>
-          <button class="ps2-menu-item" data-action="open-profile" data-index="1">
+          <button class="ps2-menu-item" data-action="open-certs" data-index="1">
+            <span class="cursor-orb"></span>
+            <span id="menu-title-certs" class="item-label">Certificaciones a futuro</span>
+            <span id="menu-sub-certs" class="item-sub">Hoja de ruta en Ciencia de Datos, IA, Ciberseguridad, Diseño UX y Python</span>
+          </button>
+          <button class="ps2-menu-item" data-action="open-profile" data-index="2">
             <span class="cursor-orb"></span>
             <span id="menu-title-1" class="item-label">Sobre Mí y Hoja de Vida (CV)</span>
             <span id="menu-sub-1" class="item-sub">Educación (Politécnico JIC), perfil profesional y descarga directa de mi CV en PDF</span>
           </button>
-          <button class="ps2-menu-item" data-action="open-network" data-index="2">
+          <button class="ps2-menu-item" data-action="open-network" data-index="3">
             <span class="cursor-orb"></span>
             <span id="menu-title-2" class="item-label">Contacto y Enlaces</span>
             <span id="menu-sub-2" class="item-sub">LinkedIn, correo personal directo, perfil de GitHub y canales para conversar</span>
           </button>
-          <button class="ps2-menu-item" data-action="open-config" data-index="3">
+          <button class="ps2-menu-item" data-action="open-config" data-index="4">
             <span class="cursor-orb"></span>
             <span id="menu-title-3" class="item-label">Ajustes Visuales</span>
             <span id="menu-sub-3" class="item-sub">Personaliza el idioma (ES/EN), el tema de color, la animación y el sonido</span>
@@ -289,6 +297,25 @@
     <!-- PANTALLA 5: SOBRE MÍ / CONTACTO -->
     <section id="screen-modal-view" class="bios-screen">
       <div class="sys-panel-card" id="sys-panel-content"></div>
+    </section>
+
+    <!-- PANTALLA 6: CERTIFICACIONES A FUTURO -->
+    <section id="screen-certs" class="bios-screen">
+      <div class="certs-wrapper">
+        <div class="memcard-top">
+          <div>
+            <span id="certs-badge" class="mc-badge">HOJA DE RUTA · FORMACIÓN CONTINUA</span>
+            <h3 id="certs-heading">Certificaciones a futuro</h3>
+          </div>
+          <div class="mc-capacity">
+            <span id="certs-count">5 Certificaciones Planificadas</span>
+          </div>
+        </div>
+        <p id="certs-sub" class="certs-intro">
+          Certificados Profesionales en Coursera seleccionados para fortalecer mi perfil en Ciencia de Datos, IA, Ciberseguridad, Diseño UX y Desarrollo en Python.
+        </p>
+        <div id="certs-grid" class="certs-grid"></div>
+      </div>
     </section>
 
     <!-- Barra inferior de navegación intuitiva -->

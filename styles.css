@@ -1360,6 +1360,380 @@ body.crt-enabled .crt-overlay {
 .ps-icon.triangle { border: 1.5px solid var(--ps2-triangle); color: var(--ps2-triangle); }
 .ps-icon.square { border: 1.5px solid var(--ps2-square); color: var(--ps2-square); }
 
+/* ============================================================================
+   EFECTO VISUAL MINIMALISTA DE MOUSE (ARO SUTIL DE PRECISIÓN)
+   ============================================================================ */
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  margin-top: -9px;
+  border-radius: 50%;
+  border: 1px solid rgba(148, 197, 255, 0.55);
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 0.22s ease, width 0.18s ease, height 0.18s ease, margin 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+body.mouse-active .cursor-ring {
+  opacity: 1;
+}
+
+.cursor-ring.is-hover {
+  width: 28px;
+  height: 28px;
+  margin-left: -14px;
+  margin-top: -14px;
+  border-color: rgba(255, 255, 255, 0.82);
+  background: rgba(56, 189, 248, 0.06);
+}
+
+.cursor-ring.is-down {
+  width: 13px;
+  height: 13px;
+  margin-left: -6.5px;
+  margin-top: -6.5px;
+  border-color: var(--ps2-cyan);
+  background: rgba(56, 189, 248, 0.16);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursor-ring {
+    display: none !important;
+  }
+}
+
+/* ============================================================================
+   DETALLES HOVER DE CRISTAL (SPOTLIGHT REACTIVO AL CURSOR + MICRO-INTERACCIONES)
+   ============================================================================ */
+.ps2-menu-item,
+.media-slot-card,
+.save-block,
+.save-inspector,
+.sys-box,
+.cert-card,
+.config-row {
+  position: relative;
+  overflow: hidden;
+}
+
+.profile-holo-card::before,
+.ps2-menu-item::before,
+.media-slot-card::before,
+.save-block::before,
+.save-inspector::before,
+.sys-box::before,
+.cert-card::before,
+.config-row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  background: radial-gradient(
+    220px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(56, 189, 248, 0.11),
+    transparent 65%
+  );
+}
+
+.profile-holo-card:hover::before,
+.ps2-menu-item:hover::before,
+.media-slot-card:hover::before,
+.save-block:hover::before,
+.save-inspector:hover::before,
+.sys-box:hover::before,
+.cert-card:hover::before,
+.config-row:hover::before {
+  opacity: 1;
+}
+
+/* Indicador lateral luminoso al hacer hover en las cajas del menú */
+.ps2-menu-item::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20%;
+  bottom: 20%;
+  width: 3px;
+  border-radius: 0 4px 4px 0;
+  background: var(--ps2-cyan);
+  box-shadow: 0 0 12px var(--ps2-cyan);
+  transform: scaleY(0);
+  transition: transform 0.22s ease;
+}
+
+.ps2-menu-item:hover::after,
+.ps2-menu-item.selected::after {
+  transform: scaleY(1);
+}
+
+/* Micro-interacciones en iconos, tags y botones */
+.save-block:hover .block-cube,
+.save-block.selected .block-cube {
+  transform: scale(1.07) translateY(-1px);
+  box-shadow: 0 0 18px var(--ps2-glow);
+}
+
+.block-cube {
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.media-slot-card:hover .slot-icon {
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 10px 26px rgba(56, 189, 248, 0.25);
+}
+
+.slot-icon {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.sys-box {
+  transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.sys-box:hover {
+  border-color: rgba(56, 189, 248, 0.52);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.ps2-tag {
+  transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease, color 0.18s ease;
+}
+
+.ps2-tag:hover {
+  border-color: var(--ps2-cyan);
+  background: rgba(56, 189, 248, 0.22);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.ps2-action-btn,
+.holo-mini-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.ps2-action-btn::after,
+.holo-mini-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+  transform: skewX(-22deg);
+  transition: left 0.45s ease;
+  pointer-events: none;
+}
+
+.ps2-action-btn:hover::after,
+.holo-mini-btn:hover::after {
+  left: 150%;
+}
+
+.ps2-prompt .ps-icon {
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.ps2-prompt:hover .ps-icon {
+  transform: scale(1.14);
+  box-shadow: 0 0 12px currentColor;
+}
+
+.config-row {
+  transition: border-color 0.2s, background 0.2s, transform 0.18s;
+}
+
+.config-row:hover {
+  transform: translateX(4px);
+}
+
+/* ============================================================================
+   PANTALLA 6: CERTIFICACIONES A FUTURO
+   ============================================================================ */
+#screen-certs {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  max-width: 1080px;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0 auto;
+}
+
+.certs-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  height: 100%;
+  min-height: 0;
+}
+
+.certs-intro {
+  font-size: 0.85rem;
+  color: var(--ps2-muted);
+  line-height: 1.5;
+}
+
+.certs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+  align-content: start;
+}
+
+.cert-card {
+  background: var(--ps2-glass);
+  border: 1px solid var(--ps2-border);
+  border-radius: 12px;
+  padding: 1.2rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+  backdrop-filter: blur(12px);
+  transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+}
+
+.cert-card:hover {
+  border-color: var(--ps2-cyan);
+  background: rgba(20, 44, 105, 0.52);
+  box-shadow: 0 0 24px rgba(56, 189, 248, 0.22);
+  transform: translateY(-3px);
+}
+
+.cert-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.cert-card-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.cert-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: inset 0 1px 5px rgba(255, 255, 255, 0.2), 0 4px 12px rgba(0, 0, 0, 0.4);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.cert-card:hover .cert-icon-box {
+  transform: scale(1.08);
+  box-shadow: 0 0 16px var(--ps2-glow);
+}
+
+.cert-icon-box svg {
+  width: 23px;
+  height: 23px;
+  display: block;
+}
+
+.cert-issuer {
+  display: block;
+  font-family: "Consolas", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ps2-cyan);
+  margin-bottom: 0.15rem;
+}
+
+.cert-card h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  line-height: 1.25;
+}
+
+.cert-status-pill {
+  font-family: "Consolas", monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.58rem;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  background: rgba(56, 189, 248, 0.12);
+  color: var(--ps2-cyan);
+  white-space: nowrap;
+}
+
+.cert-status-pill.priority {
+  border-color: rgba(52, 211, 153, 0.55);
+  background: rgba(16, 185, 129, 0.14);
+  color: #6ee7b7;
+}
+
+.cert-desc {
+  font-size: 0.83rem;
+  line-height: 1.55;
+  color: var(--ps2-text);
+}
+
+.cert-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--ps2-border);
+}
+
+.cert-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+}
+
+.cert-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: "Consolas", monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ps2-cyan);
+  text-decoration: none;
+  padding: 0.26rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: rgba(56, 189, 248, 0.08);
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease, transform 0.18s ease;
+}
+
+.cert-link-btn:hover {
+  border-color: var(--ps2-cyan);
+  background: rgba(56, 189, 248, 0.22);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
 /* Visor Lightbox */
 .img-lightbox {
   position: fixed;
@@ -1436,7 +1810,8 @@ body.crt-enabled .crt-overlay {
   .media-slots-grid,
   .memcard-workspace,
   .sys-grid,
-  .contact-layout {
+  .contact-layout,
+  .certs-grid {
     grid-template-columns: 1fr;
     gap: 1.15rem;
   }

@@ -13,6 +13,7 @@ const UI_TEXT = {
     projectsExplorerTitle: 'Explorador de Proyectos',
     skillsExplorerTitle: 'Habilidades y Tecnologías',
     aboutTitle: 'Sobre Mí · Perfil Profesional',
+    certsTitle: 'Certificaciones a futuro',
     contactTitle: 'Contacto y Enlaces Profesionales',
     configTitle: 'Ajustes Visuales',
     soundOn: 'SONIDO: SÍ',
@@ -33,6 +34,8 @@ const UI_TEXT = {
     cvDownloading: 'Descargando Hoja de Vida (CV_David_Duque_Velez.pdf)...',
     menu0Title: 'Proyectos y Habilidades',
     menu0Sub: 'Explora mis aplicaciones desarrolladas, lenguajes, bases de datos y herramientas de IA',
+    menuCertsTitle: 'Certificaciones a futuro',
+    menuCertsSub: 'Hoja de ruta en Ciencia de Datos, IA, Ciberseguridad, Diseño UX y Python',
     menu1Title: 'Sobre Mí y Hoja de Vida (CV)',
     menu1Sub: 'Educación (Politécnico JIC), perfil profesional y descarga directa de mi CV en PDF',
     menu2Title: 'Contacto y Enlaces',
@@ -87,6 +90,12 @@ const UI_TEXT = {
     footBack: 'Volver Atrás',
     footCfg: 'Ajustes Visuales',
     footHome: 'Ir al Inicio',
+    certsBadge: 'HOJA DE RUTA · COURSERA',
+    certsHeading: 'Certificaciones a futuro',
+    certsSub:
+      'Certificados Profesionales en Coursera seleccionados para fortalecer mi perfil en Ciencia de Datos, IA, Ciberseguridad, Diseño UX y Desarrollo en Python.',
+    certsCountSuffix: 'Certificaciones Planificadas',
+    certViewBtn: 'Ver programa ↗',
   },
   en: {
     bootSub: 'SOFTWARE · HARDWARE · BACKEND · FRONTEND DEVELOPER',
@@ -97,6 +106,7 @@ const UI_TEXT = {
     projectsExplorerTitle: 'Project Explorer',
     skillsExplorerTitle: 'Skills & Technologies',
     aboutTitle: 'About Me · Developer Profile',
+    certsTitle: 'Future Certifications',
     contactTitle: 'Contact & Professional Links',
     configTitle: 'Visual Settings',
     soundOn: 'AUDIO: ON',
@@ -117,6 +127,8 @@ const UI_TEXT = {
     cvDownloading: 'Downloading Resume (CV_David_Duque_Velez.pdf)...',
     menu0Title: 'Projects & Skills',
     menu0Sub: 'Explore my full-stack applications, programming languages, databases, and AI tools',
+    menuCertsTitle: 'Future Certifications',
+    menuCertsSub: 'Roadmap across Data Science, AI, Cybersecurity, UX Design, and Python',
     menu1Title: 'About Me & Resume (CV)',
     menu1Sub: 'Education (Politécnico JIC), professional profile, and direct PDF Resume download',
     menu2Title: 'Contact & Links',
@@ -171,6 +183,12 @@ const UI_TEXT = {
     footBack: 'Go Back',
     footCfg: 'Visual Settings',
     footHome: 'Main Menu',
+    certsBadge: 'ROADMAP · COURSERA',
+    certsHeading: 'Future Certifications',
+    certsSub:
+      'Coursera Professional Certificates selected to strengthen my profile in Data Science, AI, Cybersecurity, UX Design, and Python Development.',
+    certsCountSuffix: 'Planned Certifications',
+    certViewBtn: 'View program ↗',
   },
 };
 
@@ -571,6 +589,114 @@ const PORTFOLIO_DATA = {
       },
     },
   ],
+
+  certifications: [
+    {
+      id: 'cert-ibm-ds',
+      url: 'https://www.coursera.org/professional-certificates/ibm-data-science',
+      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg>`,
+      color: 'linear-gradient(135deg, #1d4ed8, #0f172a)',
+      priority: true,
+      es: {
+        issuer: 'IBM · Coursera',
+        title: 'Certificado Profesional de Ciencia de datos de IBM',
+        status: 'A futuro',
+        desc: 'Metodología de ciencia de datos, análisis exploratorio, SQL, visualización y fundamentos de Machine Learning con Python.',
+        tags: ['Ciencia de Datos', 'Python', 'SQL', 'Machine Learning'],
+      },
+      en: {
+        issuer: 'IBM · Coursera',
+        title: 'IBM Data Science Professional Certificate',
+        status: 'Planned',
+        desc: 'Data science methodology, exploratory analysis, SQL, data visualization, and Machine Learning fundamentals with Python.',
+        tags: ['Data Science', 'Python', 'SQL', 'Machine Learning'],
+      },
+    },
+    {
+      id: 'cert-google-ai',
+      url: 'https://www.coursera.org/professional-certificates/google-ai',
+      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/><circle cx="19" cy="5" r="1.2" fill="currentColor"/></svg>`,
+      color: 'linear-gradient(135deg, #9333ea, #2563eb)',
+      priority: true,
+      es: {
+        issuer: 'Google · Coursera',
+        title: 'Certificado Profesional de IA de Google',
+        status: 'A futuro',
+        desc: 'Aplicación práctica de herramientas de Inteligencia Artificial, automatización de flujos, prompts avanzados y diseño de soluciones apoyadas por IA.',
+        tags: ['Inteligencia Artificial', 'Google AI', 'Automatización', 'Prompts'],
+      },
+      en: {
+        issuer: 'Google · Coursera',
+        title: 'Google AI Professional Certificate',
+        status: 'Planned',
+        desc: 'Practical application of Artificial Intelligence tools, workflow automation, advanced prompting, and AI-powered solution design.',
+        tags: ['Artificial Intelligence', 'Google AI', 'Automation', 'Prompting'],
+      },
+    },
+    {
+      id: 'cert-google-cyber',
+      url: 'https://www.coursera.org/professional-certificates/google-cybersecurity',
+      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>`,
+      color: 'linear-gradient(135deg, #059669, #064e3b)',
+      priority: false,
+      es: {
+        issuer: 'Google · Coursera',
+        title: 'Certificado Profesional de Ciberseguridad de Google',
+        status: 'A futuro',
+        desc: 'Protección de redes, sistemas y datos; gestión de riesgos, seguridad en Linux y SQL, detección de incidentes y buenas prácticas defensivas.',
+        tags: ['Ciberseguridad', 'Redes', 'Linux', 'Seguridad'],
+      },
+      en: {
+        issuer: 'Google · Coursera',
+        title: 'Google Cybersecurity Professional Certificate',
+        status: 'Planned',
+        desc: 'Protecting networks, devices, and data; risk management, Linux and SQL security, incident detection, and defensive best practices.',
+        tags: ['Cybersecurity', 'Networks', 'Linux', 'Security'],
+      },
+    },
+    {
+      id: 'cert-google-ux',
+      url: 'https://www.coursera.org/professional-certificates/google-ux-design',
+      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>`,
+      color: 'linear-gradient(135deg, #0284c7, #6366f1)',
+      priority: false,
+      es: {
+        issuer: 'Google · Coursera',
+        title: 'Certificado Profesional de Diseño UX de Google',
+        status: 'A futuro',
+        desc: 'Investigación de usuarios, arquitectura de información, wireframing, prototipado interactivo y diseño centrado en la experiencia del usuario.',
+        tags: ['Diseño UX', 'Prototipado', 'UI / UX', 'Usabilidad'],
+      },
+      en: {
+        issuer: 'Google · Coursera',
+        title: 'Google UX Design Professional Certificate',
+        status: 'Planned',
+        desc: 'User research, information architecture, wireframing, interactive prototyping, and human-centered interface design.',
+        tags: ['UX Design', 'Prototyping', 'UI / UX', 'Usability'],
+      },
+    },
+    {
+      id: 'cert-ms-python',
+      url: 'https://www.coursera.org/professional-certificates/microsoft-python-developer',
+      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c-4 0-4 2-4 4v2h5v1H6.5C4 9 3 10.5 3 13.5S4 18 6.5 18H8v-2.5c0-2 1.5-3.5 3.5-3.5h4c1.4 0 2.5-1.1 2.5-2.5V6c0-2-1-4-6-4z"/><path d="M12 22c4 0 4-2 4-4v-2h-5v-1h6.5c2.5 0 3.5-1.5 3.5-4.5S20 6 17.5 6H16v2.5c0 2-1.5 3.5-3.5 3.5h-4C7.1 12 6 13.1 6 14.5V18c0 2 1 4 6 4z"/><circle cx="10" cy="5.5" r="0.9" fill="currentColor"/><circle cx="14" cy="18.5" r="0.9" fill="currentColor"/></svg>`,
+      color: 'linear-gradient(135deg, #2563eb, #eab308)',
+      priority: true,
+      es: {
+        issuer: 'Microsoft · Coursera',
+        title: 'Certificado Profesional de Microsoft Python Development',
+        status: 'A futuro',
+        desc: 'Desarrollo profesional de aplicaciones en Python, automatización, depuración, pruebas, análisis de datos y desarrollo web escalable.',
+        tags: ['Microsoft', 'Python', 'Desarrollo Web', 'Testing'],
+      },
+      en: {
+        issuer: 'Microsoft · Coursera',
+        title: 'Microsoft Python Development Professional Certificate',
+        status: 'Planned',
+        desc: 'Professional Python application development, automation, debugging, testing, data processing, and scalable web development.',
+        tags: ['Microsoft', 'Python', 'Web Development', 'Testing'],
+      },
+    },
+  ],
 };
 
 // ============================================================================
@@ -691,7 +817,6 @@ let transitionImpulse = 0; // Impulso momentáneo de los orbes y ondas al cambia
 let themeHue = 212;
 const mouse = { x: width / 2, y: height / 2, smoothX: 0, smoothY: 0 };
 const crystalRipples = [];
-const cursorSparks = [];
 
 function spawnCrystalRipple(x = width * 0.5, y = height * 0.5) {
   crystalRipples.push({ x, y, r: 12, maxR: Math.max(width, height) * 0.55, alpha: 0.55 });
@@ -701,17 +826,6 @@ function spawnCrystalRipple(x = width * 0.5, y = height * 0.5) {
 window.addEventListener('mousemove', (e) => {
   mouse.x = e.clientX;
   mouse.y = e.clientY;
-  if (Math.random() < 0.45) {
-    cursorSparks.push({
-      x: e.clientX + (Math.random() - 0.5) * 10,
-      y: e.clientY + (Math.random() - 0.5) * 10,
-      vx: (Math.random() - 0.5) * 0.8,
-      vy: (Math.random() - 0.5) * 0.8 - 0.3,
-      r: Math.random() * 2 + 0.8,
-      alpha: 0.75,
-    });
-    if (cursorSparks.length > 35) cursorSparks.shift();
-  }
 });
 
 let cameraDiveProgress = 0;
@@ -724,6 +838,7 @@ const CAMERA_PRESETS = {
   browser:          { fov: 520, panX: -55,  panY: -35,  roll: 0.22,  vpShiftX: -35, vpShiftY: 20,  orbSpread: 1.15 },
   'memcard-projects': { fov: 635, panX: -125, panY: -60,  roll: -0.32, vpShiftX: 55,  vpShiftY: -25, orbSpread: 0.88 },
   'memcard-skills':   { fov: 620, panX: 115,  panY: 55,   roll: 0.36,  vpShiftX: -50, vpShiftY: 30,  orbSpread: 0.92 },
+  certs:            { fov: 550, panX: 70,   panY: 80,   roll: -0.44, vpShiftX: -30, vpShiftY: -20, orbSpread: 1.08 },
   config:           { fov: 495, panX: 25,   panY: -85,  roll: 0.58,  vpShiftX: 0,   vpShiftY: -35, orbSpread: 0.78 },
   'modal-profile':  { fov: 595, panX: -85,  panY: 70,   roll: -0.24, vpShiftX: 40,  vpShiftY: 25,  orbSpread: 0.95 },
   'modal-network':  { fov: 585, panX: 95,   panY: -65,  roll: 0.28,  vpShiftX: -40, vpShiftY: -25, orbSpread: 0.95 },
@@ -1246,9 +1361,57 @@ function renderBackground() {
     }
   }
 
+  // Actualizar posición suavizada del aro minimalista del cursor
+  updateCursorVisuals();
+
   ctx.restore();
   requestAnimationFrame(renderBackground);
 }
+
+// ============================================================================
+// 3.5 EFECTO MINIMALISTA DE MOUSE (ARO SUTIL + SPOTLIGHT EN TARJETAS)
+// ============================================================================
+const cursorRing = document.getElementById('cursor-ring');
+const cursorPos = { ringX: width / 2, ringY: height / 2 };
+
+const HOVER_INTERACTIVE_SELECTOR =
+  'button, a, .media-slot-card, .save-block, .config-row, .cert-card, .ps2-tag, input, textarea';
+const SPOTLIGHT_CARD_SELECTOR =
+  '.profile-holo-card, .ps2-menu-item, .media-slot-card, .save-block, .save-inspector, .sys-box, .cert-card, .config-row';
+
+function updateCursorVisuals() {
+  if (!cursorRing) return;
+  cursorPos.ringX += (mouse.x - cursorPos.ringX) * 0.28;
+  cursorPos.ringY += (mouse.y - cursorPos.ringY) * 0.28;
+  cursorRing.style.transform = `translate3d(${cursorPos.ringX}px, ${cursorPos.ringY}px, 0)`;
+}
+
+window.addEventListener('mousemove', (e) => {
+  document.body.classList.add('mouse-active');
+  if (cursorRing) {
+    const interactive = e.target?.closest?.(HOVER_INTERACTIVE_SELECTOR);
+    cursorRing.classList.toggle('is-hover', Boolean(interactive));
+  }
+  const card = e.target?.closest?.(SPOTLIGHT_CARD_SELECTOR);
+  if (card) {
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+    card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+  }
+});
+
+window.addEventListener('mousedown', () => {
+  cursorRing?.classList.add('is-down');
+});
+
+window.addEventListener('mouseup', () => {
+  cursorRing?.classList.remove('is-down');
+});
+
+document.addEventListener('mouseleave', () => {
+  document.body.classList.remove('mouse-active');
+});
+
 renderBackground();
 
 // ============================================================================
@@ -1266,6 +1429,7 @@ const screens = {
   main: document.getElementById('screen-main'),
   browser: document.getElementById('screen-browser'),
   memcard: document.getElementById('screen-memcard'),
+  certs: document.getElementById('screen-certs'),
   config: document.getElementById('screen-config'),
   modal: document.getElementById('screen-modal-view'),
 };
@@ -1306,6 +1470,7 @@ function switchScreen(target, titleText) {
   // Actualizar objetivo de la Cámara 3D Dinámica según la pantalla
   if (target === 'main') setCameraPreset('main');
   else if (target === 'browser') setCameraPreset('browser');
+  else if (target === 'certs') setCameraPreset('certs');
   else if (target === 'config') setCameraPreset('config');
   else if (target === 'memcard') {
     setCameraPreset(currentMemcardType === 'projects' ? 'memcard-projects' : 'memcard-skills');
@@ -1404,6 +1569,10 @@ function applyLanguage() {
   // Main menu items
   document.getElementById('menu-title-0').textContent = t.menu0Title;
   document.getElementById('menu-sub-0').textContent = t.menu0Sub;
+  const menuCertsTitleEl = document.getElementById('menu-title-certs');
+  const menuCertsSubEl = document.getElementById('menu-sub-certs');
+  if (menuCertsTitleEl) menuCertsTitleEl.textContent = t.menuCertsTitle;
+  if (menuCertsSubEl) menuCertsSubEl.textContent = t.menuCertsSub;
   document.getElementById('menu-title-1').textContent = t.menu1Title;
   document.getElementById('menu-sub-1').textContent = t.menu1Sub;
   document.getElementById('menu-title-2').textContent = t.menu2Title;
@@ -1466,6 +1635,8 @@ function applyLanguage() {
     breadcrumbTitle.textContent = t.browserTitle;
   } else if (currentScreen === 'memcard') {
     openMemoryCard(currentMemcardType, currentSelectedCardIdx, false);
+  } else if (currentScreen === 'certs') {
+    openCertifications();
   } else if (currentScreen === 'config') {
     breadcrumbTitle.textContent = t.configTitle;
   } else if (currentScreen === 'modal') {
@@ -1478,7 +1649,7 @@ const mainMenuItems = Array.from(document.querySelectorAll('.ps2-menu-item'));
 
 function updateMainMenuContextSub() {
   const t = UI_TEXT[currentLang];
-  const subs = [t.menu0Sub, t.menu1Sub, t.menu2Sub, t.menu3Sub];
+  const subs = [t.menu0Sub, t.menuCertsSub, t.menu1Sub, t.menu2Sub, t.menu3Sub];
   const descEl = document.getElementById('menu-active-desc');
   if (descEl) descEl.textContent = subs[mainMenuIndex] || '';
 }
@@ -1497,6 +1668,8 @@ function executeMainMenuAction(action) {
   const t = UI_TEXT[currentLang];
   if (action === 'open-browser') {
     switchScreen('browser', t.browserTitle);
+  } else if (action === 'open-certs') {
+    openCertifications();
   } else if (action === 'open-config') {
     switchScreen('config', t.configTitle);
   } else if (action === 'open-profile') {
@@ -1504,6 +1677,52 @@ function executeMainMenuAction(action) {
   } else if (action === 'open-network') {
     openSystemModal('network');
   }
+}
+
+// Vista: Certificaciones a futuro
+function openCertifications() {
+  const t = UI_TEXT[currentLang];
+  const items = PORTFOLIO_DATA.certifications;
+
+  document.getElementById('certs-badge').textContent = t.certsBadge;
+  document.getElementById('certs-heading').textContent = t.certsHeading;
+  document.getElementById('certs-sub').textContent = t.certsSub;
+  document.getElementById('certs-count').textContent = `${items.length} ${t.certsCountSuffix}`;
+
+  const grid = document.getElementById('certs-grid');
+  grid.innerHTML = '';
+
+  items.forEach((cert, idx) => {
+    const loc = cert[currentLang];
+    const card = document.createElement('article');
+    card.className = 'cert-card';
+    card.style.animation = `cardCascade 0.34s cubic-bezier(0.22, 1, 0.36, 1) ${idx * 0.06}s both`;
+    card.innerHTML = `
+      <div>
+        <div class="cert-card-top">
+          <div class="cert-card-title-group">
+            <div class="cert-icon-box" style="background: ${cert.color}">${cert.icon}</div>
+            <div>
+              <span class="cert-issuer">${loc.issuer}</span>
+              <h4>${loc.title}</h4>
+            </div>
+          </div>
+          <span class="cert-status-pill ${cert.priority ? 'priority' : ''}">${loc.status}</span>
+        </div>
+        <p class="cert-desc" style="margin-top: 0.75rem;">${loc.desc}</p>
+      </div>
+      <div class="cert-footer">
+        <div class="cert-tags">
+          ${loc.tags.map((tag) => `<span class="ps2-tag">${tag}</span>`).join('')}
+        </div>
+        <a href="${cert.url}" target="_blank" rel="noopener noreferrer" class="cert-link-btn">${t.certViewBtn}</a>
+      </div>
+    `;
+    card.addEventListener('mouseenter', () => sfx.playMove());
+    grid.appendChild(card);
+  });
+
+  switchScreen('certs', t.certsTitle);
 }
 
 mainMenuItems.forEach((item, idx) => {
