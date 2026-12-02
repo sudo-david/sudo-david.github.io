@@ -95,7 +95,7 @@ const UI_TEXT = {
     certsSub:
       'Certificados Profesionales en Coursera seleccionados para fortalecer mi perfil en Ciencia de Datos, IA, Ciberseguridad, Diseño UX y Desarrollo en Python.',
     certsCountSuffix: 'Certificaciones Planificadas',
-    certViewBtn: 'Ver programa ↗',
+    certViewBtn: '✕ Ver info del curso en Coursera ↗',
   },
   en: {
     bootSub: 'SOFTWARE · HARDWARE · BACKEND · FRONTEND DEVELOPER',
@@ -188,7 +188,7 @@ const UI_TEXT = {
     certsSub:
       'Coursera Professional Certificates selected to strengthen my profile in Data Science, AI, Cybersecurity, UX Design, and Python Development.',
     certsCountSuffix: 'Planned Certifications',
-    certViewBtn: 'View program ↗',
+    certViewBtn: '✕ View course info on Coursera ↗',
   },
 };
 
@@ -1704,12 +1704,12 @@ function openCertifications() {
             <div class="cert-icon-box" style="background: ${cert.color}">${cert.icon}</div>
             <div>
               <span class="cert-issuer">${loc.issuer}</span>
-              <h4>${loc.title}</h4>
+              <h4><a href="${cert.url}" target="_blank" rel="noopener noreferrer" class="cert-title-link">${loc.title}</a></h4>
             </div>
           </div>
           <span class="cert-status-pill ${cert.priority ? 'priority' : ''}">${loc.status}</span>
         </div>
-        <p class="cert-desc" style="margin-top: 0.75rem;">${loc.desc}</p>
+        <p class="cert-desc" style="margin-top: 0.7rem;">${loc.desc}</p>
       </div>
       <div class="cert-footer">
         <div class="cert-tags">
@@ -1719,6 +1719,14 @@ function openCertifications() {
       </div>
     `;
     card.addEventListener('mouseenter', () => sfx.playMove());
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('a')) {
+        sfx.playSelect();
+        return;
+      }
+      sfx.playSelect();
+      window.open(cert.url, '_blank', 'noopener,noreferrer');
+    });
     grid.appendChild(card);
   });
 
