@@ -92,8 +92,7 @@ const UI_TEXT = {
     footHome: 'Ir al Inicio',
     certsBadge: 'HOJA DE RUTA · COURSERA',
     certsHeading: 'Certificaciones a futuro',
-    certsSub:
-      'Certificados Profesionales en Coursera seleccionados para fortalecer mi perfil en Ciencia de Datos, IA, Ciberseguridad, Diseño UX y Desarrollo en Python.',
+    certsSub: 'Certificados Profesionales en Coursera que planeo cursar.',
     certsCountSuffix: 'Certificaciones Planificadas',
     certViewBtn: '✕ Ver info del curso en Coursera ↗',
   },
@@ -185,8 +184,7 @@ const UI_TEXT = {
     footHome: 'Main Menu',
     certsBadge: 'ROADMAP · COURSERA',
     certsHeading: 'Future Certifications',
-    certsSub:
-      'Coursera Professional Certificates selected to strengthen my profile in Data Science, AI, Cybersecurity, UX Design, and Python Development.',
+    certsSub: 'Coursera Professional Certificates I plan to take.',
     certsCountSuffix: 'Planned Certifications',
     certViewBtn: '✕ View course info on Coursera ↗',
   },
@@ -601,15 +599,11 @@ const PORTFOLIO_DATA = {
         issuer: 'IBM · Coursera',
         title: 'Certificado Profesional de Ciencia de datos de IBM',
         status: 'A futuro',
-        desc: 'Metodología de ciencia de datos, análisis exploratorio, SQL, visualización y fundamentos de Machine Learning con Python.',
-        tags: ['Ciencia de Datos', 'Python', 'SQL', 'Machine Learning'],
       },
       en: {
         issuer: 'IBM · Coursera',
         title: 'IBM Data Science Professional Certificate',
         status: 'Planned',
-        desc: 'Data science methodology, exploratory analysis, SQL, data visualization, and Machine Learning fundamentals with Python.',
-        tags: ['Data Science', 'Python', 'SQL', 'Machine Learning'],
       },
     },
     {
@@ -622,15 +616,11 @@ const PORTFOLIO_DATA = {
         issuer: 'Google · Coursera',
         title: 'Certificado Profesional de IA de Google',
         status: 'A futuro',
-        desc: 'Aplicación práctica de herramientas de Inteligencia Artificial, automatización de flujos, prompts avanzados y diseño de soluciones apoyadas por IA.',
-        tags: ['Inteligencia Artificial', 'Google AI', 'Automatización', 'Prompts'],
       },
       en: {
         issuer: 'Google · Coursera',
         title: 'Google AI Professional Certificate',
         status: 'Planned',
-        desc: 'Practical application of Artificial Intelligence tools, workflow automation, advanced prompting, and AI-powered solution design.',
-        tags: ['Artificial Intelligence', 'Google AI', 'Automation', 'Prompting'],
       },
     },
     {
@@ -643,15 +633,11 @@ const PORTFOLIO_DATA = {
         issuer: 'Google · Coursera',
         title: 'Certificado Profesional de Ciberseguridad de Google',
         status: 'A futuro',
-        desc: 'Protección de redes, sistemas y datos; gestión de riesgos, seguridad en Linux y SQL, detección de incidentes y buenas prácticas defensivas.',
-        tags: ['Ciberseguridad', 'Redes', 'Linux', 'Seguridad'],
       },
       en: {
         issuer: 'Google · Coursera',
         title: 'Google Cybersecurity Professional Certificate',
         status: 'Planned',
-        desc: 'Protecting networks, devices, and data; risk management, Linux and SQL security, incident detection, and defensive best practices.',
-        tags: ['Cybersecurity', 'Networks', 'Linux', 'Security'],
       },
     },
     {
@@ -664,15 +650,11 @@ const PORTFOLIO_DATA = {
         issuer: 'Google · Coursera',
         title: 'Certificado Profesional de Diseño UX de Google',
         status: 'A futuro',
-        desc: 'Investigación de usuarios, arquitectura de información, wireframing, prototipado interactivo y diseño centrado en la experiencia del usuario.',
-        tags: ['Diseño UX', 'Prototipado', 'UI / UX', 'Usabilidad'],
       },
       en: {
         issuer: 'Google · Coursera',
         title: 'Google UX Design Professional Certificate',
         status: 'Planned',
-        desc: 'User research, information architecture, wireframing, interactive prototyping, and human-centered interface design.',
-        tags: ['UX Design', 'Prototyping', 'UI / UX', 'Usability'],
       },
     },
     {
@@ -685,15 +667,11 @@ const PORTFOLIO_DATA = {
         issuer: 'Microsoft · Coursera',
         title: 'Certificado Profesional de Microsoft Python Development',
         status: 'A futuro',
-        desc: 'Desarrollo profesional de aplicaciones en Python, automatización, depuración, pruebas, análisis de datos y desarrollo web escalable.',
-        tags: ['Microsoft', 'Python', 'Desarrollo Web', 'Testing'],
       },
       en: {
         issuer: 'Microsoft · Coursera',
         title: 'Microsoft Python Development Professional Certificate',
         status: 'Planned',
-        desc: 'Professional Python application development, automation, debugging, testing, data processing, and scalable web development.',
-        tags: ['Microsoft', 'Python', 'Web Development', 'Testing'],
       },
     },
   ],
@@ -1698,23 +1676,17 @@ function openCertifications() {
     card.className = 'cert-card';
     card.style.animation = `cardCascade 0.34s cubic-bezier(0.22, 1, 0.36, 1) ${idx * 0.06}s both`;
     card.innerHTML = `
-      <div>
-        <div class="cert-card-top">
-          <div class="cert-card-title-group">
-            <div class="cert-icon-box" style="background: ${cert.color}">${cert.icon}</div>
-            <div>
-              <span class="cert-issuer">${loc.issuer}</span>
-              <h4><a href="${cert.url}" target="_blank" rel="noopener noreferrer" class="cert-title-link">${loc.title}</a></h4>
-            </div>
+      <div class="cert-card-top">
+        <div class="cert-card-title-group">
+          <div class="cert-icon-box" style="background: ${cert.color}">${cert.icon}</div>
+          <div>
+            <span class="cert-issuer">${loc.issuer}</span>
+            <h4><a href="${cert.url}" target="_blank" rel="noopener noreferrer" class="cert-title-link">${loc.title}</a></h4>
           </div>
-          <span class="cert-status-pill ${cert.priority ? 'priority' : ''}">${loc.status}</span>
         </div>
-        <p class="cert-desc" style="margin-top: 0.7rem;">${loc.desc}</p>
+        <span class="cert-status-pill ${cert.priority ? 'priority' : ''}">${loc.status}</span>
       </div>
       <div class="cert-footer">
-        <div class="cert-tags">
-          ${loc.tags.map((tag) => `<span class="ps2-tag">${tag}</span>`).join('')}
-        </div>
         <a href="${cert.url}" target="_blank" rel="noopener noreferrer" class="cert-link-btn">${t.certViewBtn}</a>
       </div>
     `;
