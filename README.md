@@ -26,7 +26,7 @@ Portafolio profesional interactivo de **David Duque Vélez (`@sudo-david`)** —
 - **Audio Sintetizado (Web Audio API)**: Acorde inicial y sonidos de navegación generados dinámicamente en el navegador, con botón de activación/silencio.
 - **Ajustes Visuales en Tiempo Real**: Control de efecto retro CRT (líneas de escaneo), temas de color de nebulosa (*Azul Profundo*, *Esmeralda Digital*, *Ámbar Dorado*), velocidad de animación 3D y proporción de pantalla (`16:9` / `4:3`).
 - **Navegación Dual**: Compatible con mouse y teclado (`↑ ↓ ← →`, `Enter / X` para seleccionar, `Esc / O` para volver atrás).
-- **Diseño Adaptable (Responsive) y SEO**: Optimizado para escritorio y móviles, con favicon vectorial (`favicon.svg`) y metadatos Open Graph para vistas previas en LinkedIn y WhatsApp.
+- **Diseño Adaptable (Responsive) y SEO**: Optimizado para escritorio y móviles, con favicon vectorial (`favicon.svg`), vista previa social `1200×630` (`og-preview.png`) y metadatos Open Graph / Twitter Cards para LinkedIn, WhatsApp, Discord y X.
 
 ---
 
@@ -72,6 +72,7 @@ Portafolio profesional interactivo de **David Duque Vélez (`@sudo-david`)** —
 ├── app.js                   # Motor 3D en Canvas, audio Web Audio API, i18n (ES/EN) y datos del portafolio
 ├── server.js                # Servidor HTTP local ligero en Node.js (puerto 8090)
 ├── favicon.svg              # Ícono vectorial del monolito 3D y los 4 orbes
+├── og-preview.png           # Tarjeta Open Graph (1200x630) para vistas previas en redes sociales
 ├── nexus_er.png             # Diagrama Entidad-Relación de NEXUS Social para el visor integrado
 ├── CV_David_Duque_Velez.pdf # Hoja de vida descargable en PDF
 └── README.md                # Documentación del proyecto
