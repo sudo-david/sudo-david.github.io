@@ -63,6 +63,21 @@ body.aspect-4-3 .bios-wrapper {
   z-index: 0;
 }
 
+.edge-particles-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 19;
+  pointer-events: none;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .edge-particles-canvas {
+    display: none;
+  }
+}
+
 /* Efecto CRT y Viñeta */
 .crt-overlay {
   position: fixed;

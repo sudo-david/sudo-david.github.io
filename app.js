@@ -1339,8 +1339,9 @@ function renderBackground() {
     }
   }
 
-  // Actualizar posición suavizada del aro minimalista del cursor
+  // Actualizar posición suavizada del aro minimalista del cursor y destellos en bordes
   updateCursorVisuals();
+  renderEdgeParticles();
 
   ctx.restore();
   requestAnimationFrame(renderBackground);
@@ -1351,6 +1352,281 @@ function renderBackground() {
 // ============================================================================
 const cursorRing = document.getElementById('cursor-ring');
 const cursorPos = { ringX: width / 2, ringY: height / 2 };
+
+// ============================================================================
+// 3.6 DESTELLOS GEOMÉTRICOS EN BORDES DE PANTALLA (LIGERO · SOLO MOUSE DESKTOP)
+// ============================================================================
+const edgeCanvas = document.getElementById('edge-particles-canvas');
+const edgeCtx = edgeCanvas ? edgeCanvas.getContext('2d') : null;
+const isFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+
+const EDGE_ZONE = 64; // Distancia en px desde cualquier borde para activar los destellos
+const MAX_EDGE_SHARDS = 26;
+const edgeShards = [];
+const edgeState = {
+  inViewport: false,
+  lastX: width / 2,
+  lastY: height / 2,
+  moveSpeed: 0,
+  spawnCarry: 0,
+  glow: { left: 0, right: 0, top: 0, bottom: 0 },
+  dirty: false,
+};
+
+function resizeEdgeCanvas() {
+  if (!edgeCanvas) return;
+  // Resolución 1:1 (igual que #ps2-canvas) para minimizar píxeles limpiados por frame
+  edgeCanvas.width = window.innerWidth;
+  edgeCanvas.height = window.innerHeight;
+}
+resizeEdgeCanvas();
+window.addEventListener('resize', resizeEdgeCanvas);
+
+function spawnEdgeShard(edge, anchorPos, intensity, speedBoost) {
+  if (edgeShards.length >= MAX_EDGE_SHARDS) return;
+
+  const spreadPos = (Math.random() - 0.5) * (80 + intensity * 100);
+  const lateralDrift = (Math.random() - 0.5) * (0.9 + speedBoost * 0.6);
+  const inwardSpeed = 1.6 + Math.random() * 2.4 + intensity * 1.4 + speedBoost * 0.7;
+
+  let x = 0;
+  let y = 0;
+  let vx = 0;
+  let vy = 0;
+
+  if (edge === 'left') {
+    x = 1;
+    y = Math.max(8, Math.min(height - 8, anchorPos + spreadPos));
+    vx = inwardSpeed;
+    vy = lateralDrift;
+  } else if (edge === 'right') {
+    x = width - 1;
+    y = Math.max(8, Math.min(height - 8, anchorPos + spreadPos));
+    vx = -inwardSpeed;
+    vy = lateralDrift;
+  } else if (edge === 'top') {
+    x = Math.max(8, Math.min(width - 8, anchorPos + spreadPos));
+    y = 1;
+    vx = lateralDrift;
+    vy = inwardSpeed;
+  } else {
+    x = Math.max(8, Math.min(width - 8, anchorPos + spreadPos));
+    y = height - 1;
+    vx = lateralDrift;
+    vy = -inwardSpeed;
+  }
+
+  const r = Math.random();
+  const kind = r < 0.58 ? 0 : r < 0.86 ? 1 : 2; // 0: línea, 1: rombo, 2: cuadro
+  const maxLife = 24 + Math.random() * 24;
+
+  edgeShards.push({
+    kind,
+    x,
+    y,
+    vx,
+    vy,
+    size: kind === 0 ? 11 + Math.random() * 14 : 3.2 + Math.random() * 3.2,
+    rot: Math.random() * Math.PI,
+    rotSpeed: (Math.random() - 0.5) * 0.075,
+    life: maxLife,
+    maxLife,
+    brightCore: Math.random() < 0.35,
+  });
+}
+
+function renderEdgeParticles() {
+  if (!edgeCtx || !isFinePointer) return;
+
+  let tLeft = 0;
+  let tRight = 0;
+  let tTop = 0;
+  let tBottom = 0;
+
+  if (edgeState.inViewport) {
+    const dLeft = mouse.x;
+    const dRight = width - mouse.x;
+    const dTop = mouse.y;
+    const dBottom = height - mouse.y;
+
+    if (dLeft < EDGE_ZONE) tLeft = Math.pow(1 - dLeft / EDGE_ZONE, 1.5);
+    if (dRight < EDGE_ZONE) tRight = Math.pow(1 - dRight / EDGE_ZONE, 1.5);
+    if (dTop < EDGE_ZONE) tTop = Math.pow(1 - dTop / EDGE_ZONE, 1.5);
+    if (dBottom < EDGE_ZONE) tBottom = Math.pow(1 - dBottom / EDGE_ZONE, 1.5);
+  }
+
+  edgeState.glow.left += (tLeft - edgeState.glow.left) * 0.16;
+  edgeState.glow.right += (tRight - edgeState.glow.right) * 0.16;
+  edgeState.glow.top += (tTop - edgeState.glow.top) * 0.16;
+  edgeState.glow.bottom += (tBottom - edgeState.glow.bottom) * 0.16;
+
+  if (edgeState.glow.left < 0.006) edgeState.glow.left = 0;
+  if (edgeState.glow.right < 0.006) edgeState.glow.right = 0;
+  if (edgeState.glow.top < 0.006) edgeState.glow.top = 0;
+  if (edgeState.glow.bottom < 0.006) edgeState.glow.bottom = 0;
+
+  const maxGlow = Math.max(
+    edgeState.glow.left,
+    edgeState.glow.right,
+    edgeState.glow.top,
+    edgeState.glow.bottom
+  );
+
+  // Emisión moderada (máx 1 partícula por frame para evitar picos de CPU)
+  const speedBoost = Math.min(1.6, edgeState.moveSpeed / 22);
+  edgeState.moveSpeed *= 0.8;
+
+  const strongest = Math.max(tLeft, tRight, tTop, tBottom);
+  if (strongest > 0) {
+    const animMult = Math.max(0.65, Math.min(1.35, orbSpeedMultiplier));
+    edgeState.spawnCarry += (0.14 + strongest * 0.32 + speedBoost * 0.15) * animMult;
+    if (edgeState.spawnCarry >= 1) {
+      edgeState.spawnCarry -= 1;
+      if (tLeft >= tRight && tLeft >= tTop && tLeft >= tBottom) {
+        spawnEdgeShard('left', mouse.y, tLeft, speedBoost);
+      } else if (tRight >= tTop && tRight >= tBottom) {
+        spawnEdgeShard('right', mouse.y, tRight, speedBoost);
+      } else if (tTop >= tBottom) {
+        spawnEdgeShard('top', mouse.x, tTop, speedBoost);
+      } else {
+        spawnEdgeShard('bottom', mouse.x, tBottom, speedBoost);
+      }
+    }
+  } else {
+    edgeState.spawnCarry = 0;
+  }
+
+  // Sin partículas ni resplandor: limpiar una sola vez y no dibujar nada (0% CPU)
+  if (edgeShards.length === 0 && maxGlow === 0) {
+    if (edgeState.dirty) {
+      edgeCtx.clearRect(0, 0, width, height);
+      edgeState.dirty = false;
+    }
+    return;
+  }
+
+  edgeState.dirty = true;
+  edgeCtx.clearRect(0, 0, width, height);
+  edgeCtx.globalCompositeOperation = 'lighter';
+
+  const h = themeHue - 8;
+
+  // 1. Filamento luminoso ligero (sin allocar gradientes por frame)
+  const drawEdgeBeam = (edge, gVal) => {
+    if (gVal <= 0.01) return;
+    const span = 115 + gVal * 75;
+    const innerSpan = span * 0.48;
+    const alphaOuter = 0.24 * gVal;
+    const alphaCore = 0.62 * gVal;
+
+    if (edge === 'left' || edge === 'right') {
+      const xOuter = edge === 'left' ? 0 : width - 2;
+      const xEdge = edge === 'left' ? 0 : width;
+      const dir = edge === 'left' ? 1 : -1;
+
+      edgeCtx.fillStyle = `hsla(${h}, 95%, 68%, ${alphaOuter})`;
+      edgeCtx.fillRect(xOuter, mouse.y - span, 2, span * 2);
+
+      edgeCtx.fillStyle = `hsla(${h}, 100%, 82%, ${alphaCore})`;
+      edgeCtx.fillRect(xOuter, mouse.y - innerSpan, 2, innerSpan * 2);
+
+      edgeCtx.strokeStyle = `hsla(${h}, 100%, 85%, ${alphaCore})`;
+      edgeCtx.lineWidth = 1;
+      edgeCtx.beginPath();
+      edgeCtx.moveTo(xEdge, mouse.y);
+      edgeCtx.lineTo(xEdge + dir * (9 + gVal * 8), mouse.y);
+      edgeCtx.stroke();
+    } else {
+      const yOuter = edge === 'top' ? 0 : height - 2;
+      const yEdge = edge === 'top' ? 0 : height;
+      const dir = edge === 'top' ? 1 : -1;
+
+      edgeCtx.fillStyle = `hsla(${h}, 95%, 68%, ${alphaOuter})`;
+      edgeCtx.fillRect(mouse.x - span, yOuter, span * 2, 2);
+
+      edgeCtx.fillStyle = `hsla(${h}, 100%, 82%, ${alphaCore})`;
+      edgeCtx.fillRect(mouse.x - innerSpan, yOuter, innerSpan * 2, 2);
+
+      edgeCtx.strokeStyle = `hsla(${h}, 100%, 85%, ${alphaCore})`;
+      edgeCtx.lineWidth = 1;
+      edgeCtx.beginPath();
+      edgeCtx.moveTo(mouse.x, yEdge);
+      edgeCtx.lineTo(mouse.x, yEdge + dir * (9 + gVal * 8));
+      edgeCtx.stroke();
+    }
+  };
+
+  drawEdgeBeam('left', edgeState.glow.left);
+  drawEdgeBeam('right', edgeState.glow.right);
+  drawEdgeBeam('top', edgeState.glow.top);
+  drawEdgeBeam('bottom', edgeState.glow.bottom);
+
+  // 2. Actualizar y dibujar destellos geométricos (sin gradientes ni save/restore por partícula)
+  const stepMult = Math.max(0.65, Math.min(1.35, orbSpeedMultiplier));
+  edgeCtx.lineWidth = 1.1;
+
+  for (let i = edgeShards.length - 1; i >= 0; i--) {
+    const p = edgeShards[i];
+    p.x += p.vx * stepMult;
+    p.y += p.vy * stepMult;
+    p.vx *= 0.962;
+    p.vy *= 0.962;
+    p.rot += p.rotSpeed * stepMult;
+    p.life -= stepMult;
+
+    if (p.life <= 0) {
+      edgeShards[i] = edgeShards[edgeShards.length - 1];
+      edgeShards.pop();
+      continue;
+    }
+
+    const t = p.life / p.maxLife;
+    const fadeIn = t > 0.85 ? (1 - t) / 0.15 : 1;
+    const alpha = fadeIn * t * t;
+
+    edgeCtx.strokeStyle = p.brightCore
+      ? `rgba(255, 255, 255, ${alpha * 0.88})`
+      : `hsla(${h}, 98%, 78%, ${alpha * 0.84})`;
+
+    if (p.kind === 0) {
+      const speed = Math.hypot(p.vx, p.vy) || 1;
+      const scale = (p.size * (0.45 + t * 0.65)) / speed;
+      edgeCtx.beginPath();
+      edgeCtx.moveTo(p.x - p.vx * scale, p.y - p.vy * scale);
+      edgeCtx.lineTo(p.x, p.y);
+      edgeCtx.stroke();
+    } else {
+      const s = p.size * (0.55 + t * 0.5);
+      const c = Math.cos(p.rot);
+      const sn = Math.sin(p.rot);
+
+      edgeCtx.beginPath();
+      if (p.kind === 1) {
+        // Rombo rotado
+        const rx = s * 0.66;
+        edgeCtx.moveTo(p.x + sn * s, p.y - c * s);
+        edgeCtx.lineTo(p.x + c * rx, p.y + sn * rx);
+        edgeCtx.lineTo(p.x - sn * s, p.y + c * s);
+        edgeCtx.lineTo(p.x - c * rx, p.y - sn * rx);
+      } else {
+        // Micro-cuadro rotado
+        const hs = s * 0.58;
+        const cx = c * hs;
+        const sx = sn * hs;
+        edgeCtx.moveTo(p.x - cx + sx, p.y - sx - cx);
+        edgeCtx.lineTo(p.x + cx + sx, p.y + sx - cx);
+        edgeCtx.lineTo(p.x + cx - sx, p.y + sx + cx);
+        edgeCtx.lineTo(p.x - cx - sx, p.y - sx + cx);
+      }
+      edgeCtx.closePath();
+      edgeCtx.fillStyle = `hsla(${h}, 92%, 68%, ${alpha * 0.2})`;
+      edgeCtx.fill();
+      edgeCtx.stroke();
+    }
+  }
+
+  edgeCtx.globalCompositeOperation = 'source-over';
+}
 
 const HOVER_INTERACTIVE_SELECTOR =
   'button, a, .media-slot-card, .save-block, .config-row, .cert-card, .ps2-tag, input, textarea';
@@ -1366,6 +1642,11 @@ function updateCursorVisuals() {
 
 window.addEventListener('mousemove', (e) => {
   document.body.classList.add('mouse-active');
+  edgeState.inViewport = true;
+  edgeState.moveSpeed = Math.min(48, Math.hypot(e.clientX - edgeState.lastX, e.clientY - edgeState.lastY));
+  edgeState.lastX = e.clientX;
+  edgeState.lastY = e.clientY;
+
   if (cursorRing) {
     const interactive = e.target?.closest?.(HOVER_INTERACTIVE_SELECTOR);
     cursorRing.classList.toggle('is-hover', Boolean(interactive));
@@ -1388,6 +1669,11 @@ window.addEventListener('mouseup', () => {
 
 document.addEventListener('mouseleave', () => {
   document.body.classList.remove('mouse-active');
+  edgeState.inViewport = false;
+});
+
+window.addEventListener('blur', () => {
+  edgeState.inViewport = false;
 });
 
 renderBackground();
